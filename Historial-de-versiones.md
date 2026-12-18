@@ -1,8 +1,8 @@
-La versión de referencia de esta wiki es [Facturamas 1.7.0](https://github.com/javiulacia/facturamas/releases/tag/v1.7.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+La versión de referencia de esta wiki es [Facturamas 1.7.1](https://github.com/javiulacia/facturamas/releases/tag/v1.7.1). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
 
 ## Cómo leer el historial
 
-Una etiqueta de Git identifica las fuentes de una versión. Una publicación de GitHub añade las notas de cambios. Las versiones 1.6.2 y 1.7.0 se publicaron con las descargas automáticas de código fuente y sin instaladores adjuntos. Las publicaciones 1.0.x conservan sus archivos históricos.
+Una etiqueta de Git identifica las fuentes de una versión. Una publicación de GitHub añade las notas de cambios. Desde la versión 1.6.2, las publicaciones ofrecen las descargas automáticas de código fuente sin instaladores adjuntos. Las publicaciones 1.0.x conservan sus archivos históricos.
 
 Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaciones de macOS conservadas. Al no disponer de un commit por versión, esos hitos figuran sin etiqueta. La versión 1.6.2 reúne los cambios acumulados hasta ese punto.
 
@@ -10,6 +10,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 | Versión | Cambio principal | Código |
 | --- | --- | --- |
+| 1.7.1 | Listados a todo el ancho y formularios en pestañas independientes para Programaciones, Clientes y Contactos. | [v1.7.1](https://github.com/javiulacia/facturamas/tree/v1.7.1) |
 | 1.7.0 | Desarrollo exclusivo para macOS, retirada del instalador de Windows y actualización de las instrucciones de compilación. | [v1.7.0](https://github.com/javiulacia/facturamas/tree/v1.7.0) |
 | 1.6.2 | Primer inicio vacío, creación o restauración del primer perfil y motor local incluido en el paquete. | [v1.6.2](https://github.com/javiulacia/facturamas/tree/v1.6.2) |
 | 1.6.1 | Auditoría, sesión local, reservas de numeración y protección de la instalación anterior. | Sin etiqueta |
@@ -30,6 +31,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 ## Consultar o comparar las fuentes
 
+- [Ver los cambios entre v1.7.0 y v1.7.1](https://github.com/javiulacia/facturamas/compare/v1.7.0...v1.7.1).
 - [Ver los cambios entre v1.6.2 y v1.7.0](https://github.com/javiulacia/facturamas/compare/v1.6.2...v1.7.0).
 - [Consultar todas las etiquetas](https://github.com/javiulacia/facturamas/tags) y las [notas de publicación](https://github.com/javiulacia/facturamas/releases).
 - [Ver el historial de la rama principal](https://github.com/javiulacia/facturamas/commits/main/).
@@ -39,7 +41,7 @@ Para consultar las etiquetas de un clon existente y comparar dos revisiones sin 
 ```bash
 git fetch origin --tags
 git tag --list --sort=-v:refname
-git diff --stat v1.6.2..v1.7.0
+git diff --stat v1.7.0..v1.7.1
 ```
 
 El procedimiento para añadir futuras versiones se explica en [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones).

@@ -8,6 +8,16 @@ Puedes mantener abiertos varios documentos de un mismo perfil y volver a ellos s
 - **Guardar un acceso.** Pulsa **Añadir a marcadores** en la barra de la vista. Abre **Marcadores** en la barra izquierda para volver a ella. Los marcadores se guardan por perfil y apuntan a la vista. Guarda el formulario antes de cerrar la pestaña, aunque hayas creado un marcador.
 - **Navegar por un documento largo.** Abre **Panel derecho**. El índice muestra los apartados visibles de la vista y permite saltar a ellos. Debajo aparece la lista de pestañas.
 
+## Trabajar con un listado y su formulario
+
+En **Clientes**, **Contactos** y **Programaciones**, el listado ocupa toda la pestaña. Para ordenar una tabla, pulsa la cabecera de una columna de datos. Vuelve a pulsarla para invertir el orden. Si queda poco espacio, cada fila se presenta como una tarjeta con sus acciones.
+
+1. Filtra el listado y pulsa un nombre o **Editar**. La ficha se abre en otra pestaña. Puedes volver al listado para consultar otros registros mientras completas el formulario.
+2. Pulsa **Guardar cambios** para volver al listado actualizado o **Cancelar** para salir. Si hay cambios pendientes, la aplicación pide confirmación antes de descartarlos.
+3. Mientras la pestaña del listado siga abierta, Facturamas conserva la búsqueda y el orden. Si el registro nuevo o modificado no aparece, borra la búsqueda para verlo.
+
+Para dar de alta una ficha desde cualquier vista, pulsa **⌘K** y busca **Nuevo cliente**, **Nuevo contacto** o **Nueva programación**.
+
 ## Atajos de macOS
 
 | Atajo | Acción |

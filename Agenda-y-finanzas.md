@@ -2,12 +2,20 @@ Elige **Clientes** para guardar a quien vas a facturar y **Contactos** para anot
 
 ## Preparar la agenda
 
-| Vista | Datos que puedes guardar | Cómo reutilizarlos |
-| --- | --- | --- |
-| **Clientes** | Nombre, NIF/CIF, dirección, ciudad, código postal y país. El correo es opcional. | Pulsa **Crear cliente**. Podrás elegir la ficha en facturas, presupuestos y programaciones. |
-| **Contactos** | Nombre obligatorio. Empresa, cargo, teléfono y correo opcionales. | Pulsa **Crear contacto**. Puedes buscar por cualquiera de esos campos. |
+En la barra lateral, abre el listado del perfil y pulsa el botón de alta. La ficha se abre en otra [pestaña](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo).
 
-Si una empresa tiene varios interlocutores, guarda una sola ficha fiscal de cliente y crea un contacto por persona. Para corregir una ficha, búscala, pulsa **Editar** y después **Guardar cambios**. Revisa los documentos existentes por separado, ya que conservan los datos que tenían al crearlos.
+| Dónde empezar | Datos de la ficha | Cómo guardarla |
+| --- | --- | --- |
+| **Clientes → Nuevo cliente** | Nombre, NIF/CIF, dirección, ciudad, código postal y país. El correo es opcional. | Pulsa **Crear cliente**. Podrás elegir la ficha en facturas, presupuestos y programaciones. |
+| **Contactos → Nuevo contacto** | Nombre obligatorio. Empresa, cargo, teléfono y correo opcionales. | Pulsa **Crear contacto**. |
+
+Si una empresa tiene varios interlocutores, guarda una sola ficha fiscal de cliente y crea un contacto por persona.
+
+### Encontrar y corregir una ficha
+
+Busca por cualquiera de los datos de la tabla. Por ejemplo, en **Clientes** puedes escribir un código postal y en **Contactos** el nombre de la empresa para ver a sus interlocutores. La búsqueda admite texto sin tildes.
+
+Pulsa el nombre o el lápiz **Editar**, corrige los datos y pulsa **Guardar cambios**. Los documentos existentes conservan los datos que tenían al crearlos. Revísalos por separado.
 
 ### Compartir fichas entre perfiles
 
@@ -28,7 +36,7 @@ Combina el buscador con **Mes** para acotar la lista. **Total** en Gastos y **Ne
 
 ### Consultar justificantes
 
-Si una [copia restaurada](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye el justificante, usa **PDF** en la fila del gasto o en **Detalle**. En la versión 1.7.0 el formulario de gasto no permite subir un PDF nuevo. En **Banco**, los registros que conservan información adicional permiten consultar **Datos originales del banco**.
+Si una [copia restaurada](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye el justificante, usa **PDF** en la fila del gasto o en **Detalle**. En la versión 1.7.1 el formulario de gasto no permite subir un PDF nuevo. En **Banco**, los registros que conservan información adicional permiten consultar **Datos originales del banco**.
 
 ## Calendario fiscal
 

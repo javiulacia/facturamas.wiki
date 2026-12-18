@@ -17,9 +17,9 @@ plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"
 plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist"
 ```
 
-El identificador debe seguir siendo `com.deepcom.facturamas`. Si cambias el motor de datos, revisa también la versión, la huella SHA-256, los avisos de licencia y la compatibilidad mínima en los [scripts de empaquetado](https://github.com/javiulacia/facturamas/tree/v1.7.0/desktop/scripts).
+El identificador debe seguir siendo `com.deepcom.facturamas`. Si cambias el motor de datos, revisa también la versión, la huella SHA-256, los avisos de licencia y la compatibilidad mínima en los [scripts de empaquetado](https://github.com/javiulacia/facturamas/tree/v1.7.1/desktop/scripts).
 
-La firma local ad hoc permite verificar la integridad del paquete local. Para una distribución externa de la aplicación compilada, consulta el [procedimiento independiente de Developer ID y notarización](https://github.com/javiulacia/facturamas/blob/v1.7.0/desktop/README.md#firma-y-notarización). Guarda certificados y credenciales fuera del repositorio.
+La firma local ad hoc permite verificar la integridad del paquete local. Para una distribución externa de la aplicación compilada, consulta el [procedimiento independiente de Developer ID y notarización](https://github.com/javiulacia/facturamas/blob/v1.7.1/desktop/README.md#firma-y-notarización). Guarda certificados y credenciales fuera del repositorio.
 
 ## Revisar el commit y etiquetar
 
@@ -73,4 +73,4 @@ cd facturamas.wiki
 git status --short --branch
 ```
 
-Actualiza la página correspondiente y, cuando añadas una sección, enlázala desde `Home.md` y `_Sidebar.md`. Actualiza `_Footer.md` al cambiar la versión de referencia. Revisa los enlaces, publica únicamente los Markdown de la wiki y comprueba la navegación en GitHub.
+Actualiza las páginas afectadas, el historial y los enlaces a la etiqueta en las guías técnicas. Al cambiar de versión revisa también `Home.md`, `_Sidebar.md` y `_Footer.md`. Conserva las referencias históricas. Publica únicamente los Markdown de la wiki y comprueba la navegación en GitHub.

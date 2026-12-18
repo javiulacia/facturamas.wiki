@@ -17,14 +17,17 @@ La fecha de emisión y el vencimiento inicial son los del día de la conversión
 
 ## Programar una factura recurrente
 
-1. Abre **Programaciones** o pulsa **Programar** en **Facturas**. Asigna un nombre y selecciona el cliente.
-2. Elige la frecuencia e indica **Cada cuánto**. Por ejemplo, **Semanal** con valor `2` emite cada dos semanas.
-3. Define **Primera emisión** y, si procede, **Fin de la programación**. La fecha final admite una emisión ese mismo día. Para una serie mensual, revisa la próxima fecha si eliges el día 29, 30 o 31. Los meses más cortos pueden desplazar la emisión al mes siguiente.
-4. **Vencimiento en días** empieza en 30. Usa `0` para que venza el día de emisión. Revisa el estado inicial, la moneda y las líneas.
-5. Comprueba **Activar emisión automática, incluidas las fechas pendientes** antes de pulsar **Crear programación**. La casilla empieza marcada.
+1. Pulsa **Programaciones → Nueva programación**. También puedes abrir el formulario directamente desde **Facturas → Programar**.
+2. En **Calendario de emisión**, da un nombre a la programación y selecciona el cliente en los resultados. Si no encuentras su ficha, pulsa **Nuevo cliente** en el desplegable sin coincidencias. Tras guardarla, vuelve a la pestaña de la programación, busca el cliente y selecciónalo.
+3. Elige **Frecuencia** e indica el intervalo. Por ejemplo, **Semanal** con **Intervalo (semanas)** igual a `2` emite cada dos semanas.
+4. Define **Primera emisión** y, si procede, **Fin de la programación**. La fecha final admite una emisión ese mismo día. Para una serie mensual, revisa la próxima fecha si eliges el día 29, 30 o 31. Los meses más cortos pueden desplazar la emisión al mes siguiente.
+5. En **Factura recurrente**, revisa el estado inicial, la unidad y la moneda. **Vencimiento en días** empieza en 30. Usa `0` para que venza el día de emisión. Añade las líneas y comprueba el **Total estimado**.
+6. La casilla **Activar emisión automática, incluidas las fechas pendientes** empieza marcada. Si quieres dejar la programación en pausa, desmárcala antes de pulsar **Crear programación**.
 
 ## Pausar y recuperar pendientes
 
-Al iniciar el servicio y al consultar facturas o programaciones, Facturamas comprueba las fechas pendientes. Una programación activa con fecha anterior puede generar **varias facturas de una vez**, cada una con su fecha prevista. **Crear pendientes** permite solicitar la comprobación manual.
+Al iniciar el servicio y al consultar facturas o programaciones, Facturamas comprueba las fechas pendientes. Una programación activa con fecha anterior puede generar **varias facturas de una vez**, cada una con su fecha prevista. En las filas activas, el botón **Crear pendientes** permite solicitar la comprobación manual.
 
-Para pausar, pulsa **Editar**, desmarca la emisión automática y guarda. Antes de reactivarla, revisa **Próxima emisión** para decidir desde qué fecha continuar.
+En **Programaciones**, busca por nombre, cliente, NIF, frecuencia o estado. Por ejemplo, escribe «En pausa» para revisar las series detenidas. Pulsa el nombre o **Editar** para abrir la ficha.
+
+Para pausar, desmarca la emisión automática y pulsa **Guardar cambios**. Antes de reactivarla, revisa **Próxima emisión** para decidir desde qué fecha continuar. Si dejas ese campo intacto, Facturamas conserva la fecha que tenga registrada al guardar, aunque se hayan emitido facturas mientras editabas.

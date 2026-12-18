@@ -23,7 +23,7 @@ Para descontar 10 € de la base al facturar por horas o días, pulsa **Añadir 
 - Pulsa el número para abrir el detalle. En **Vista PDF** puedes **Abrir PDF** o **Regenerar PDF**. Para guardar una copia, usa **Descargar PDF** en el listado.
 - Cuando cobres, cambia **Emitida** a **Pagada** en la fila de la factura.
 - **Editar** conserva el número. **Duplicar** crea inmediatamente otra factura emitida con número nuevo y fecha de hoy. Revisa su vencimiento.
-- Para repetir el mismo servicio cada semana o mes, usa una [programación](https://github.com/javiulacia/facturamas/wiki/Presupuestos-y-programaciones).
+- Para facturar cada semana o mes, pulsa **Programar** junto a **Nueva Factura**. Se abre una [programación nueva](https://github.com/javiulacia/facturamas/wiki/Presupuestos-y-programaciones) en otra pestaña. Selecciona el cliente y añade las líneas del servicio.
 
 ## Descargar los PDF de un cliente
 

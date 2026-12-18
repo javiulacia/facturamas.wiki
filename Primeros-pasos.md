@@ -19,7 +19,7 @@ El perfil identifica a quien emite la factura. El cliente identifica a quien la 
 
 ## Crear la primera factura
 
-1. Desde el resumen de bienvenida pulsa **Añadir un cliente**. Rellena la ficha y pulsa **Crear cliente**. En adelante podrás abrirla desde **Clientes**.
+1. En la bienvenida, pulsa **Añadir un cliente** para abrir la ficha en otra pestaña. También puedes entrar por **Clientes → Nuevo cliente**. Completa los [datos de facturación](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas) y pulsa **Crear cliente**.
 2. Pulsa **⌘K**, escribe «Nueva factura» y elige esa vista.
 3. Busca el cliente guardado, selecciona la coincidencia y revisa la dirección. Las fechas iniciales de emisión y vencimiento son las de hoy. Ajusta el plazo si corresponde.
 4. Elige la unidad de facturación y rellena las líneas. Por ejemplo, dos horas a 50 € dan una base de 100 € antes de impuestos. Comprueba los importes, el estado y la moneda.

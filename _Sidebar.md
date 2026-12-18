@@ -1,5 +1,7 @@
 [**Facturamas · Inicio**](https://github.com/javiulacia/facturamas/wiki/Home)
 
+[Novedades de la 1.7.1](https://github.com/javiulacia/facturamas/releases/tag/v1.7.1)
+
 **Empezar**
 
 - [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion)
