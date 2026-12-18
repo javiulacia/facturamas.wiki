@@ -31,3 +31,7 @@ Al iniciar el servicio y al consultar facturas o programaciones, Facturamas comp
 En **Programaciones**, busca por nombre, cliente, NIF, frecuencia o estado. Por ejemplo, escribe «En pausa» para revisar las series detenidas. Pulsa el nombre o **Editar** para abrir la ficha.
 
 Para pausar, desmarca la emisión automática y pulsa **Guardar cambios**. Antes de reactivarla, revisa **Próxima emisión** para decidir desde qué fecha continuar. Si dejas ese campo intacto, Facturamas conserva la fecha que tenga registrada al guardar, aunque se hayan emitido facturas mientras editabas.
+
+### Preparar una programación con IA
+
+Con el [asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local) activo puedes pulsar **Crear con IA** en una nueva programación. Los borradores se abren en pausa. Comprueba la primera emisión, el intervalo, el vencimiento y el importe antes de activar la programación y guardarla.

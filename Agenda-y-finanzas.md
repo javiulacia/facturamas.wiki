@@ -41,3 +41,7 @@ Si una [copia restaurada](https://github.com/javiulacia/facturamas/wiki/Copias-y
 ## Calendario fiscal
 
 La vista **Calendario fiscal** muestra una guía orientativa de 2026 según el tipo de perfil. Revisa el año y consulta **Fuentes oficiales** antes de usar las fechas. La aplicación no presenta declaraciones.
+
+### Revisar conciliación
+
+En **Banco** abre **Revisar conciliación**. Compara los ingresos con facturas pendientes de la misma moneda e importe emitidas hasta esa fecha. El número de factura tiene prioridad sobre el nombre o NIF. Revisa las ambigüedades en **Avisos** y las entradas sin asociar en **Ingresos sin coincidencia**. Ninguna sugerencia modifica el estado de cobro.
