@@ -1,4 +1,4 @@
-Para instalar **Facturamas 1.7.1** desde GitHub, compila el código en un Mac con Apple Silicon y macOS 14 o posterior. Si ya tienes la aplicación y quieres conservar el trabajo de otro Mac, sigue también [Trasladar perfiles a otro Mac](https://github.com/javiulacia/facturamas/wiki/Cambiar-de-Mac).
+Para instalar **Facturamas 1.8.0** desde GitHub, compila el código en un Mac con Apple Silicon y macOS 14 o posterior. Si ya tienes la aplicación y quieres conservar el trabajo de otro Mac, sigue también [Trasladar perfiles a otro Mac](https://github.com/javiulacia/facturamas/wiki/Cambiar-de-Mac).
 
 ## Qué necesitas
 
@@ -7,6 +7,8 @@ Para instalar **Facturamas 1.7.1** desde GitHub, compila el código en un Mac co
 | Ejecutar la aplicación ya compilada | Apple Silicon, macOS 14 o posterior y acceso a la cuenta de macOS. El paquete lleva el motor de datos local. |
 | Compilar desde GitHub | Lo anterior, herramientas de línea de comandos de Xcode, Git, Node.js 24 o posterior con npm, Go 1.26 o posterior e internet para descargar dependencias. |
 | Programar copias en la nube | iCloud Drive disponible para esa cuenta. Es opcional. |
+
+Para compilar la integración con Apple Intelligence necesitas el SDK de macOS 26 o posterior. Comprueba la versión con `xcrun --show-sdk-version`. En tiempo de ejecución se comprueban macOS 26 o posterior, la disponibilidad del modelo local y el idioma español. Si falta algún requisito, los formularios manuales siguen disponibles desde macOS 14.
 
 Si faltan las herramientas de Xcode, ejecuta `xcode-select --install` y deja que termine la instalación. Puedes instalar [Node.js](https://nodejs.org/es/download) y [Go](https://go.dev/dl/) para macOS. Comprueba el entorno en Terminal.
 
@@ -24,13 +26,13 @@ El primer comando debe mostrar `arm64`. La versión de escritorio actual se desa
 
 ## Instalar la versión publicada
 
-Las descargas **Source code** de [GitHub Releases](https://github.com/javiulacia/facturamas/releases/tag/v1.7.1) contienen las fuentes. Elige uno de estos dos puntos de partida.
+Las descargas **Source code** de [GitHub Releases](https://github.com/javiulacia/facturamas/releases/tag/v1.8.0) contienen las fuentes. Elige uno de estos dos puntos de partida.
 
 - **Con Git**, abre Terminal en la carpeta donde quieras conservar el proyecto y ejecuta los comandos de abajo.
 - **Con el ZIP de código fuente**, descomprímelo y abre en Terminal la carpeta que contiene `backend`, `desktop` y `frontend`. Pasa directamente al paso de instalación de dependencias.
 
 ```bash
-git clone --branch v1.7.1 https://github.com/javiulacia/facturamas.git
+git clone --branch v1.8.0 https://github.com/javiulacia/facturamas.git
 cd facturamas
 ```
 
@@ -50,7 +52,7 @@ codesign --verify --deep --strict --verbose=1 "$app"
 plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"
 ```
 
-Espera una verificación correcta y la versión `1.7.1`. Si aparece un error, consulta [Solución de problemas](https://github.com/javiulacia/facturamas/wiki/Solucion-de-problemas).
+Espera una verificación correcta y la versión `1.8.0`. Si aparece un error, consulta [Solución de problemas](https://github.com/javiulacia/facturamas/wiki/Solucion-de-problemas).
 
 ### Instalar en Aplicaciones
 

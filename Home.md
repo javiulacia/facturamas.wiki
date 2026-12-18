@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 1.7.1](https://github.com/javiulacia/facturamas/releases/tag/v1.7.1)** · Apple Silicon · macOS 14 o posterior
+**[Versión 1.8.0](https://github.com/javiulacia/facturamas/releases/tag/v1.8.0)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,14 +8,15 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 1.7.1
+## Novedades de la 1.8.0
 
-En [Clientes y Contactos](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas) y en [Programaciones](https://github.com/javiulacia/facturamas/wiki/Presupuestos-y-programaciones), puedes mantener abierto el listado mientras editas una ficha en otra pestaña. Al volver, conservas el filtro y el orden. Para abrir un formulario directamente, pulsa **⌘K** y busca **Nuevo cliente**, **Nuevo contacto** o **Nueva programación**.
+El asistente local prepara borradores de facturas y presupuestos en una pestaña independiente. La activación es opcional por perfil y depende de la disponibilidad del modelo en el Mac. [Ver instrucciones](https://github.com/javiulacia/facturamas/wiki/Asistente-local).
 
 ## ¿Qué quieres hacer?
 
 | Tarea | Guía |
 | --- | --- |
+| Activar Apple Intelligence en un Mac compatible | [Asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local) |
 | Empezar de cero o recuperar un perfil al abrir la aplicación | [Primeros pasos](https://github.com/javiulacia/facturamas/wiki/Primeros-pasos) |
 | Configurar una sociedad o un autónomo, definir la serie y añadir el logotipo | [Perfiles y configuración](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion) |
 | Organizar las pestañas y entender la previsión anual | [Espacio de trabajo y atajos](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo) |
@@ -34,4 +35,4 @@ En [Clientes y Contactos](https://github.com/javiulacia/facturamas/wiki/Agenda-y
 
 Empieza por la [arquitectura](https://github.com/javiulacia/facturamas/wiki/Arquitectura) para ver cómo se comunican Electron, React, Go y MongoDB. Consulta la [API local](https://github.com/javiulacia/facturamas/wiki/API-local) para trabajar con perfiles y documentos en un entorno de prueba.
 
-[Desarrollo y pruebas](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) · [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones) · [Historial de versiones](https://github.com/javiulacia/facturamas/wiki/Historial-de-versiones) · [Auditoría](https://github.com/javiulacia/facturamas/blob/v1.7.1/AUDITORIA.md)
+[Desarrollo y pruebas](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) · [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones) · [Historial de versiones](https://github.com/javiulacia/facturamas/wiki/Historial-de-versiones) · [Auditoría](https://github.com/javiulacia/facturamas/blob/v1.8.0/AUDITORIA.md)

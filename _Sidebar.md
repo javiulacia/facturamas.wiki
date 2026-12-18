@@ -1,6 +1,6 @@
 [**Facturamas · Inicio**](https://github.com/javiulacia/facturamas/wiki/Home)
 
-[Novedades de la 1.7.1](https://github.com/javiulacia/facturamas/releases/tag/v1.7.1)
+[Novedades de la 1.8.0](https://github.com/javiulacia/facturamas/releases/tag/v1.8.0)
 
 **Empezar**
 
@@ -10,6 +10,8 @@
 - [Perfiles y configuración](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion)
 
 **Trabajo diario**
+
+- [Asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local)
 
 - [Facturas, PDF y ZIP](https://github.com/javiulacia/facturamas/wiki/Facturas)
 - [Presupuestos y programaciones](https://github.com/javiulacia/facturamas/wiki/Presupuestos-y-programaciones)

@@ -47,3 +47,7 @@ El segundo comando solo consulta los puertos. Si la aplicación está abierta y 
 ## Comunicar un problema
 
 Antes de [abrir una incidencia pública](https://github.com/javiulacia/facturamas/issues), intenta reproducir el problema con datos ficticios. Incluye la versión de Facturamas y de macOS, los pasos, el resultado esperado y el observado. Oculta nombres, direcciones y rutas personales. Evita adjuntar copias JSON, facturas, credenciales, IBAN o identificadores fiscales.
+
+## El asistente no aparece
+
+En Configuración → Apple Intelligence consulta el motivo. Si el modelo aún se descarga, espera y pulsa **Volver a comprobar**. Comprueba también el SDK con el que se compiló la aplicación. La activación se recuerda por perfil en cada Mac.
