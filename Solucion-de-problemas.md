@@ -1,0 +1,45 @@
+Empieza por comprobar la versión, el perfil activo y la operación que estabas realizando. Conserva los archivos originales. Evita borrar la carpeta de datos o utilizar las opciones de eliminación como método de diagnóstico.
+
+## Instalación y apertura
+
+| Síntoma | Qué comprobar |
+| --- | --- |
+| El ZIP contiene carpetas de código y falta `Facturamas.app` | Has descargado las fuentes. Sigue [Compilar e instalar](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion) desde la carpeta que contiene `desktop/`. |
+| Terminal no encuentra `node`, `npm`, `go` o `swift` | Comprueba las herramientas y sus versiones en la [guía de instalación](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion). Abre una terminal nueva tras instalarlas. |
+| Falla la verificación SHA-256 de MongoDB | Si has definido `MAC_MONGODB_TGZ`, revisa la versión y la arquitectura. Para descargar el archivo oficial, quita esa variable con `unset MAC_MONGODB_TGZ` y repite la compilación. Mantén activa la verificación. |
+| El instalador pide cerrar la aplicación | Guarda y sal con **⌘Q**. Cerrar la última ventana puede mantener el proceso en el Dock. |
+| El intercambio de aplicaciones falla | Comprueba que tienes permisos de escritura en Aplicaciones y que el proyecto y la instalación están en el mismo volumen. Conserva la versión anterior hasta verificar la nueva. |
+| macOS muestra una advertencia de seguridad | Revisa la procedencia y la firma de la aplicación. Para una compilación local consulta las [indicaciones de Apple](https://support.apple.com/es-es/102445). |
+| Aparece un aviso sobre **Safe Storage** | Pertenece al Llavero de macOS. Puede aparecer aparte del diálogo de [desbloqueo de Facturamas](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos). |
+
+### Los servicios locales no arrancan
+
+Cierra otras instancias de desarrollo y pulsa **Desbloquear** de nuevo. Si el error persiste, comprueba la versión de la aplicación instalada y qué procesos están escuchando en los puertos del escritorio.
+
+```bash
+plutil -extract CFBundleShortVersionString raw /Applications/Facturamas.app/Contents/Info.plist
+lsof -nP -iTCP:5174 -iTCP:3001 -iTCP:27027 -sTCP:LISTEN
+```
+
+El segundo comando solo consulta los puertos. Si la aplicación está abierta y desbloqueada, es normal que aparezcan sus propios procesos. Cuando está cerrada o bloqueada, el listado puede quedar vacío.
+
+## Perfiles y documentos
+
+**Esperaba ver mis datos y aparece el alta inicial.** Comprueba la cuenta de macOS y si has abierto la instalación habitual. Si cambiaste de equipo, sigue [Cambiar de Mac](https://github.com/javiulacia/facturamas/wiki/Cambiar-de-Mac). Ante un error de carga de perfiles usa **Reintentar**. Mantén intacta la [carpeta de datos](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos).
+
+**No sé si se guardó una factura.** Tras un corte o una espera larga, comprueba el perfil y busca el documento antes de volver a emitirlo. Si existe y falla la vista previa, vuelve a solicitar el PDF desde el detalle de la factura. **Duplicar** genera una factura distinta con otro número.
+
+**No aparece Descargar todas.** En **Facturas**, busca por nombre del cliente. Si hay varias coincidencias, elige el cliente, revisa el identificador fiscal y comprueba la cantidad de PDF. Busca por separado a cada cliente.
+
+**El resumen no coincide con los cobros.** Comprueba el año y la divisa. El [resumen anual](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo) incluye documentos emitidos y previsiones. Los cobros se revisan aparte.
+
+## Copias e iCloud Drive
+
+- **No disponible**. Comprueba que iCloud Drive sea accesible en Finder. Pulsa el indicador para volver a comprobarlo y selecciona una carpeta dentro de iCloud Drive. Mientras tanto puedes descargar un JSON manual.
+- **No aparece Hacer copia ahora**. Si has editado las preferencias, pulsa **Guardar programación** o **Descartar**. Comprueba que no haya otra copia en curso.
+- **La copia venció mientras el Mac estaba apagado**. Abre y desbloquea Facturamas. Revisa **Última copia** y el archivo en Finder. Si la escritura falla, se reintenta a los 15 minutos o al desbloquear.
+- **La importación falla**. Comprueba que sea un JSON de Facturamas, que el perfil de destino sea el correcto y que el archivo se haya descargado por completo. Verifica los [límites y tipos de copia](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion). Modificar identificadores o adjuntos a mano puede invalidar el archivo.
+
+## Comunicar un problema
+
+Antes de [abrir una incidencia pública](https://github.com/javiulacia/facturamas/issues), intenta reproducir el problema con datos ficticios. Incluye la versión de Facturamas y de macOS, los pasos, el resultado esperado y el observado. Oculta nombres, direcciones y rutas personales. Evita adjuntar copias JSON, facturas, credenciales, IBAN o identificadores fiscales.

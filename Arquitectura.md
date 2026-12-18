@@ -1,0 +1,52 @@
+En Facturamas 1.7.0, Electron gestiona la sesión de macOS, React presenta el espacio de trabajo y la API de Go aplica las reglas de facturación. Los tres se ejecutan en el Mac del usuario.
+
+La sesión y el almacenamiento viven en el Mac. La línea discontinua representa la copia opcional del perfil que macOS puede sincronizar.
+
+```mermaid
+flowchart TD
+    A["Autorización de macOS"] --> B["Electron · sesión y ventanas"]
+    B --> C["Interfaz React · 5174"]
+    C -->|"Peticiones del perfil"| D["API Go · 3001"]
+    D --> E[("MongoDB local · 27027")]
+    D --> F["Archivos PDF y logotipos"]
+    B --> G["Programador de copias"]
+    G -->|"Solicita una exportación"| D
+    D -->|"JSON del perfil"| G
+    G -.-> H["Carpeta de iCloud Drive"]
+```
+
+## Procesos y responsabilidades
+
+| Componente | Dónde empezar a leer | Responsabilidad |
+| --- | --- | --- |
+| Escritorio | [desktop/main.mjs](https://github.com/javiulacia/facturamas/blob/v1.7.0/desktop/main.mjs) | Gestiona la instancia de la aplicación, la ventana, los menús, los procesos locales y las solicitudes de la sesión. |
+| Puente con macOS | [desktop/preload.cjs](https://github.com/javiulacia/facturamas/blob/v1.7.0/desktop/preload.cjs) | Expone órdenes de teclado y operaciones de copias de iCloud a la interfaz mediante IPC. |
+| Interfaz | [frontend/src/App.tsx](https://github.com/javiulacia/facturamas/blob/v1.7.0/frontend/src/App.tsx) | Carga perfiles, muestra el alta inicial y mantiene las pestañas de cada espacio de trabajo. |
+| API | [backend/cmd/main.go](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/cmd/main.go) | Conecta MongoDB, crea servicios y repositorios y registra las rutas de Gin. |
+| Persistencia | [Configuración del servidor](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/internal/config/config.go) | Define la conexión a MongoDB y las carpetas para PDF y logotipos. |
+
+## Del desbloqueo a la primera vista
+
+1. Electron presenta la [ventana de bloqueo](https://github.com/javiulacia/facturamas/blob/v1.7.0/desktop/mac/window.mjs). macOS resuelve la autenticación. Si el usuario cancela, la aplicación queda bloqueada.
+2. Una vez autorizado el acceso, Electron inicia el servidor de archivos de la interfaz. Si detecta un cambio de versión con datos anteriores, prepara una copia antes de abrir MongoDB.
+3. Arranca MongoDB con almacenamiento persistente y luego el servicio Go. Electron comprueba que `/health` responde con el identificador de la instancia que acaba de iniciar.
+4. React consulta `GET /api/profiles`. Una lista vacía abre el alta inicial. Si hay perfiles, se selecciona el guardado cuando sigue disponible y, en su defecto, el predeterminado o el primero de la lista.
+5. Con el espacio de trabajo abierto, el [programador de copias](https://github.com/javiulacia/facturamas/blob/v1.7.0/desktop/mac/backup-scheduler.mjs) comprueba las tareas pendientes de cada perfil.
+
+El escritorio usa la dirección local `127.0.0.1`. La interfaz escucha en el puerto `5174`, la API en `3001` y MongoDB en `27027`. La ruta de datos de la cuenta es `~/Library/Application Support/Facturamas/`. Sustituir el paquete de la aplicación conserva esa carpeta.
+
+## Cómo se guarda una factura
+
+El [cliente HTTP de React](https://github.com/javiulacia/facturamas/blob/v1.7.0/frontend/src/services/api.ts) envía el identificador del perfil activo en `X-Profile-Id`. Antes de que salga la petición, Electron añade la credencial de la sesión. La [API local](https://github.com/javiulacia/facturamas/wiki/API-local) comprueba la autorización y resuelve el perfil.
+
+El [servicio de facturas](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/internal/services/invoice.go) reserva un número para esa combinación de perfil y serie, guarda los datos del emisor y del cliente con la factura y recalcula los importes. El [repositorio](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/internal/repositories/invoice.go) actualiza el contador de forma atómica en la colección `counters`. Cuando se recuperan documentos antiguos, también tiene en cuenta el número impreso.
+
+- **Si falla la inserción tras la reserva**, puede quedar un hueco en la numeración.
+- **Si falla la generación del PDF tras guardar la factura**, la factura sigue registrada y el servicio vuelve a intentarlo al descargarla. Comprueba el listado antes de volver a emitir.
+- **Si se reintenta una conversión o emisión programada**, una clave estable permite reconocer la factura generada por esa operación.
+
+Las listas que permanecen abiertas en otras pestañas conservan su búsqueda y su desplazamiento. Al volver a una pestaña, la [lógica de actualización](https://github.com/javiulacia/facturamas/blob/v1.7.0/frontend/src/workspace/refresh.ts) detecta si hubo escrituras y recarga los datos necesarios.
+
+## Qué ocurre al bloquear
+
+El controlador desvincula la vista de trabajo, cierra las previsualizaciones de PDF e invalida la credencial. Electron detiene el programador de copias, espera a que termine el servicio Go y después cierra MongoDB. El siguiente desbloqueo espera a que acabe ese proceso. Los borradores en memoria se conservan durante el bloqueo y se pierden al cerrar la ventana sin guardarlos.

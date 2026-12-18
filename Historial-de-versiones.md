@@ -1,0 +1,45 @@
+La versión de referencia de esta wiki es [Facturamas 1.7.0](https://github.com/javiulacia/facturamas/releases/tag/v1.7.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+
+## Cómo leer el historial
+
+Una etiqueta de Git identifica las fuentes de una versión. Una publicación de GitHub añade las notas de cambios. Las versiones 1.6.2 y 1.7.0 se publicaron con las descargas automáticas de código fuente y sin instaladores adjuntos. Las publicaciones 1.0.x conservan sus archivos históricos.
+
+Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaciones de macOS conservadas. Al no disponer de un commit por versión, esos hitos figuran sin etiqueta. La versión 1.6.2 reúne los cambios acumulados hasta ese punto.
+
+## Cambios por versión
+
+| Versión | Cambio principal | Código |
+| --- | --- | --- |
+| 1.7.0 | Desarrollo exclusivo para macOS, retirada del instalador de Windows y actualización de las instrucciones de compilación. | [v1.7.0](https://github.com/javiulacia/facturamas/tree/v1.7.0) |
+| 1.6.2 | Primer inicio vacío, creación o restauración del primer perfil y motor local incluido en el paquete. | [v1.6.2](https://github.com/javiulacia/facturamas/tree/v1.6.2) |
+| 1.6.1 | Auditoría, sesión local, reservas de numeración y protección de la instalación anterior. | Sin etiqueta |
+| 1.6.0 | Configuración reorganizada y copias de seguridad por perfil en iCloud Drive. | Sin etiqueta |
+| 1.5.0 | Alta de sociedades y autónomos desde el menú lateral. | Sin etiqueta |
+| 1.4.2 | Corrección de los clics bloqueados al abrir el espacio de trabajo. | Sin etiqueta |
+| 1.4.1 | Cambio del color de acento de la interfaz a azul. | Sin etiqueta |
+| 1.4.0 | Desbloqueo con Touch ID y bloqueo por inactividad en macOS. | Sin etiqueta |
+| 1.3.3 | Más espacio para la descripción en el PDF al compactar horas y precio. | Sin etiqueta |
+| 1.3.2 | Salto de línea para descripciones largas en las facturas PDF. | Sin etiqueta |
+| 1.3.1 | Emisión y vencimiento con la misma fecha local por defecto. | Sin etiqueta |
+| 1.3.0 | Descarga en ZIP de los PDF filtrados por cliente. | Sin etiqueta |
+| 1.2.0 | Pestañas y barra lateral plegable. | Sin etiqueta |
+| 1.1.0 | Gastos, movimientos bancarios y calendario fiscal. | Sin etiqueta |
+| 1.0.2 | Instalador y firma opcional para la edición histórica de Windows. | [v1.0.2](https://github.com/javiulacia/facturamas/tree/v1.0.2) |
+| 1.0.1 | Flujo de notarización de macOS y ajustes del servicio de escritorio. | [v1.0.1](https://github.com/javiulacia/facturamas/tree/v1.0.1) |
+| 1.0.0 | Primera versión etiquetada, avisos de actualización y empaquetado para Mac. | [v1.0.0](https://github.com/javiulacia/facturamas/tree/v1.0.0) |
+
+## Consultar o comparar las fuentes
+
+- [Ver los cambios entre v1.6.2 y v1.7.0](https://github.com/javiulacia/facturamas/compare/v1.6.2...v1.7.0).
+- [Consultar todas las etiquetas](https://github.com/javiulacia/facturamas/tags) y las [notas de publicación](https://github.com/javiulacia/facturamas/releases).
+- [Ver el historial de la rama principal](https://github.com/javiulacia/facturamas/commits/main/).
+
+Para consultar las etiquetas de un clon existente y comparar dos revisiones sin cambiar los archivos de trabajo, ejecuta desde la raíz del proyecto los comandos siguientes.
+
+```bash
+git fetch origin --tags
+git tag --list --sort=-v:refname
+git diff --stat v1.6.2..v1.7.0
+```
+
+El procedimiento para añadir futuras versiones se explica en [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones).

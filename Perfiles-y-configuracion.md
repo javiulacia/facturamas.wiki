@@ -1,0 +1,30 @@
+Crea un perfil por cada persona o sociedad que emita facturas. Puedes gestionar, por ejemplo, tu actividad como autónomo y la de una empresa en el mismo Mac, cada una con su propia serie, documentos y agenda.
+
+## Dar de alta un perfil
+
+1. Si la aplicación aún no tiene perfiles, verás **Crea tu primer perfil**. Si ya tienes uno, pulsa su nombre en la esquina inferior izquierda, o su icono si la barra está plegada, y elige **Nuevo perfil**.
+2. Elige **Sociedad** o **Autónomo**. Revisa la elección antes de guardar. La pantalla de configuración conserva el tipo elegido al crear el perfil.
+3. Escribe la razón social o el nombre y apellidos, el identificador fiscal, la dirección fiscal, el código postal, la ciudad, el país y el correo electrónico.
+4. Revisa la **Serie de facturas**. Se sugiere el año en curso para autónomos y el prefijo `SOC-` seguido del año para sociedades. Puedes editarla. La numeración se lleva por perfil y serie.
+5. Pulsa **Crear perfil**. El primero se activa y abre el resumen. Al añadir otro, normalmente se abre su configuración. Si hay borradores sin guardar, permanecen abiertos en el perfil anterior. Guarda tu trabajo y cambia de perfil desde el menú cuando estés listo.
+
+## Revisar los datos antes de facturar
+
+Pulsa **⌘,** para abrir **Configuración**. En **Perfil y facturación**, comprueba el nombre del emisor en la cabecera.
+
+| Apartado | Qué revisar |
+| --- | --- |
+| Datos fiscales y contacto | Identidad, domicilio, correo y teléfono opcional. |
+| Facturación | Serie y moneda. Puedes elegir EUR, USD o GBP. |
+| Impuestos | Al crear un perfil, el programa propone un IVA del 21 % y, para autónomos, una retención del 15 %. Son valores iniciales de la aplicación. En sociedades guarda la retención predeterminada a cero. Revisa los valores para tu actividad. |
+| Pago e identidad | IBAN y URL del logotipo, ambos opcionales. |
+
+Para añadir un logotipo, indica la URL pública directa de una imagen PNG, JPEG o GIF de hasta 5 MiB, 16 megapíxeles y 8192 píxeles por lado. Al guardar, Facturamas descarga la imagen y la conserva localmente.
+
+Pulsa **Guardar configuración** y espera el mensaje **Configuración guardada**. Las preferencias de [copias de seguridad](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) se guardan por separado.
+
+## Cambiar de perfil y compartir la agenda
+
+Guarda los borradores antes de cambiar de perfil. El cambio cierra las pestañas actuales. En el menú inferior izquierdo, localiza el emisor por su nombre y su identificador fiscal. La marca de selección indica el perfil activo.
+
+**Configuración → Gestión de datos → Sincronizar clientes y contactos** añade las fichas que faltan en **todos** los perfiles y conserva las existentes. Es una acción puntual. Si necesitas mantener agendas separadas, evita esta opción. Las acciones de eliminación de esa pantalla son irreversibles y afectan al perfil seleccionado.

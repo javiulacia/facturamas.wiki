@@ -1,0 +1,73 @@
+Elige el entorno según el cambio que vas a probar. Para modificar un formulario basta con Vite y la API de desarrollo. Para comprobar un bloqueo, los menús o el puente con macOS necesitas Electron.
+
+## Preparar el entorno
+
+Trabaja desde la raíz de un clon del proyecto. La versión 1.7.0 utiliza macOS 14 o posterior en Apple Silicon, las herramientas de línea de comandos de Xcode, Node.js 24 o posterior con npm y Go 1.26 o posterior.
+
+```bash
+npm ci --prefix frontend
+npm ci --prefix desktop
+```
+
+| Entorno | Interfaz | API | MongoDB |
+| --- | --- | --- | --- |
+| Escritorio | `5174` | `3001` | `27027` |
+| Aplicación web de desarrollo | `5173` | `3000` | `27017` por defecto |
+
+Mantén los servicios de desarrollo accesibles solo desde el equipo local. Utiliza perfiles y documentos ficticios. El modo de desarrollo de Electron puede compartir el directorio de datos de la aplicación instalada.
+
+## Probar la interfaz y la API
+
+Con una instancia de MongoDB de desarrollo que escuche en `127.0.0.1:27017`, arranca Go en una primera terminal. Este ejemplo selecciona una base específica y guarda los archivos que se generen en un directorio temporal.
+
+```bash
+cd backend
+datos="$(mktemp -d)"
+MONGODB_URI=mongodb://127.0.0.1:27017 DB_NAME=facturamas_dev \
+  PDF_OUTPUT_DIR="$datos/pdfs" LOGO_STORAGE_DIR="$datos/logos" \
+  go run ./cmd
+```
+
+Los registros de `facturamas_dev` permanecen en la instancia que hayas elegido. La carpeta temporal contiene únicamente los archivos. Si quieres conservarlos entre ejecuciones, utiliza rutas estables reservadas para desarrollo.
+
+En otra terminal, desde la raíz, verifica la [API local](https://github.com/javiulacia/facturamas/wiki/API-local) y abre Vite.
+
+```bash
+curl -fsS http://127.0.0.1:3000/health
+VITE_API_URL=http://127.0.0.1:3000/api npm run dev --prefix frontend
+```
+
+Abre la dirección indicada por Vite. Si eliges otro puerto, incluye el origen correspondiente en `CORS_ALLOWED_ORIGINS` al arrancar Go.
+
+Como alternativa, `./start.sh` levanta los tres servicios con Docker Compose y sus propios volúmenes. Si ya hay contenedores antiguos, revisa antes la [migración de logotipos](https://github.com/javiulacia/facturamas/blob/v1.7.0/README.md#migración-de-docker).
+
+## Probar el escritorio
+
+Para abrir la aplicación en desarrollo, usa `npm run dev --prefix desktop`. Este comando compila la interfaz y el binario Go antes de iniciar Electron. Puede descargar el ejecutable de MongoDB la primera vez. Para probar una instalación vacía, utiliza una cuenta de macOS separada.
+
+La prueba `npm run test:mac:window --prefix desktop` utiliza una ventana de Electron con autenticación simulada. Comprueba que se liberan las áreas de arrastre y que el escritorio se puede recuperar tras la salida del proceso de la interfaz. La validación de Touch ID físico se realiza aparte.
+
+## Ejecutar las comprobaciones
+
+`bash scripts/check.sh` compara las versiones de ambos manifiestos y revisa Go, ESLint, Vitest, la compilación web, la sintaxis de los scripts y las pruebas de escritorio. También valida la configuración de Docker Compose si está disponible.
+
+**Las pruebas de integración de MongoDB se omiten cuando falta `FACTURAMAS_TEST_MONGOD`.** Tras [compilar la aplicación](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion) en la ruta predeterminada, puedes ejecutarlas con el motor que incluye el paquete.
+
+```bash
+export FACTURAMAS_TEST_MONGOD="$PWD/desktop/out/Facturamas-darwin-arm64/Facturamas.app/Contents/Resources/app.asar.unpacked/bin/mongodb/mongod"
+test -x "$FACTURAMAS_TEST_MONGOD" && bash scripts/check.sh
+```
+
+La variable debe apuntar al **ejecutable**. Las [pruebas de integración](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/internal/services/profile_backup_mongo_test.go) arrancan una instancia temporal en un puerto libre y crean sus propios datos.
+
+Para aislar un fallo, ejecuta desde la raíz el comando más específico.
+
+| Área | Comando |
+| --- | --- |
+| Alta de perfiles en la interfaz | `npm test --prefix frontend -- --run src/App.test.tsx` |
+| Estado y navegación de pestañas | `npm test --prefix frontend -- --run src/workspace/tabs.test.ts` |
+| Primera alta en la API | `go -C backend test ./internal/handlers -run TestFirstProfileWithoutProfileHeader -v` |
+| Integridad de facturas con MongoDB temporal | `go -C backend test -race -count=1 ./internal/services -run TestInvoiceIntegrityMongo -v` |
+| Sesión, servidor local y copias | `npm run test:mac --prefix desktop` |
+
+Antes de [publicar una versión](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones), ejecuta `bash scripts/check.sh --audit` con `govulncheck` en el PATH y conexión a internet. Esta opción añade el análisis de Go y las auditorías completas de npm de ambos proyectos. El [script de verificación](https://github.com/javiulacia/facturamas/blob/v1.7.0/scripts/check.sh) contiene la secuencia exacta de comprobaciones.

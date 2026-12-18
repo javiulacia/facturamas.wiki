@@ -1,0 +1,84 @@
+Para probar la API de Facturamas 1.7.0 utiliza un [entorno de desarrollo aislado](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) con datos ficticios. El servidor de desarrollo escucha por defecto en `http://127.0.0.1:3000`.
+
+## Comprobar la conexión
+
+```bash
+curl -fsS http://127.0.0.1:3000/health
+curl -fsS http://127.0.0.1:3000/api/profiles
+```
+
+El primer comando devuelve `{"status":"OK"}`. En una base nueva, el segundo devuelve `[]`. El escritorio utiliza un servidor independiente en el puerto `3001` y gestiona su propia credencial. Para verificar la conexión usa `GET /health`. **Consultar el listado de facturas puede emitir facturas programadas pendientes**.
+
+## Perfil activo
+
+`POST /api/profiles` acepta un único objeto JSON sin campos adicionales. Los tipos admitidos son `company` y `self_employed`. Este ejemplo muestra la estructura de un alta ficticia.
+
+```json
+{
+  "type": "company",
+  "name": "Empresa de prueba",
+  "taxId": "TEST-001",
+  "address": "Calle de ejemplo, 1",
+  "postalCode": "28001",
+  "city": "Madrid",
+  "country": "España",
+  "email": "prueba@example.org",
+  "defaultSeries": "PRUEBA"
+}
+```
+
+La respuesta de alta tiene estado `201` e incluye el `id` asignado. El primer perfil queda marcado con `isDefault: true`. Usa su identificador de 24 caracteres hexadecimales en la cabecera `X-Profile-Id` al consultar sus datos. En este ejemplo, sustituye el valor por uno obtenido del servidor de desarrollo.
+
+```bash
+perfil="0123456789abcdef01234567"
+curl -fsS -H "X-Profile-Id: $perfil" http://127.0.0.1:3000/api/clients
+```
+
+En las rutas que aceptan `profileId` en la URL, la cabecera tiene prioridad. La descarga ZIP y la exportación de una copia individual requieren la cabecera explícita.
+
+## Rutas por recurso
+
+Las rutas de esta sección y de la siguiente llevan el prefijo `/api`. Para acceder a un documento, añade `/:id` a la colección. Por ejemplo, `GET /api/clients/:id` consulta un cliente. Sustituye `:id` por el identificador real.
+
+| Recurso | Colección | Documento |
+| --- | --- | --- |
+| `/profiles` | `GET`, `POST` | `GET`, `PUT` en `/:id` |
+| `/clients` y `/contacts` | `GET`, `POST` | `GET`, `PUT`, `DELETE` en `/:id` |
+| `/invoices` y `/budgets` | `GET`, `POST` | `GET`, `PUT`, `DELETE` en `/:id` |
+| `/invoice-schedules` | `GET`, `POST` | `GET`, `PUT`, `DELETE` en `/:id` |
+| `/expenses` y `/bank-movements` | `GET`, `POST` | `PUT`, `DELETE` en `/:id` |
+
+Los listados financieros devuelven un objeto con `rows` y `attached`. El segundo campo contiene los identificadores con adjunto disponible.
+
+| Operación | Método y ruta |
+| --- | --- |
+| Ver o descargar una factura | `GET /invoices/:id/pdf` o `GET /invoices/:id/pdf/download` |
+| Descargar un lote | `POST /invoices/download-zip` |
+| Duplicar | `POST /invoices/:id/duplicate` o `POST /budgets/:id/duplicate` |
+| Convertir un presupuesto | `POST /budgets/:id/convert-to-invoice` |
+| Procesar emisiones pendientes | `POST /invoice-schedules/:id/generate-due` devuelve `generatedCount` y `schedule` |
+| Descargar el PDF de un gasto | `GET /expenses/:id/pdf` |
+| Consultar un logotipo | `GET /assets/logos/:filename` |
+| Leer o actualizar la configuración del perfil | `GET /settings`, `PUT /settings` |
+| Sincronizar la agenda entre perfiles | `POST /settings/sync-profiles` |
+
+Para cambiar solo el estado de una factura, `PUT /invoices/:id` admite `{"status":"paid"}` o `{"status":"issued"}`. La [descarga ZIP](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/internal/handlers/invoice_zip.go) recibe `ids`, `clientName` y `taxId`. Se comprueba que los identificadores sean distintos y correspondan al mismo perfil y cliente antes de entregar el archivo.
+
+## Copias y operaciones de sustitución
+
+- `GET /settings/backup?scope=profile` exporta un perfil. Verifica que la cabecera de respuesta `X-Facturamas-Profile-Id` coincida con el perfil solicitado.
+- **Omitir `scope` exporta todos los perfiles**, incluso si se ha enviado la cabecera de perfil.
+- `POST /settings/import-backup?scope=profile&profileId=…` comprueba que el alcance y el identificador coincidan con el JSON. Las copias generales antiguas pueden sustituir el conjunto completo de datos.
+- Los controles de reinicio `POST /settings/reset-invoices`, `POST /settings/reset-clients` y `POST /settings/reset-contacts` eliminan datos del perfil seleccionado. Requieren `X-Profile-Id`. Para validar una restauración, trabaja sobre una base temporal.
+
+## Diagnóstico
+
+| Estado HTTP | Qué revisar |
+| --- | --- |
+| `400` | Campos, identificadores, tipo de perfil o alcance de la copia. |
+| `401` | La sesión de escritorio está bloqueada o carece de autorización. |
+| `403` | El origen de la petición no figura en `CORS_ALLOWED_ORIGINS`. |
+| `404` | El documento o el adjunto no existe en el perfil consultado. |
+| `413` | El tamaño declarado supera los 4 MiB por petición ordinaria o los 512 MiB de una importación, incluidos los adjuntos codificados. |
+
+Consulta el [registro de rutas](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/cmd/main.go), las [rutas financieras](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/internal/handlers/finance.go) y los [límites de petición](https://github.com/javiulacia/facturamas/blob/v1.7.0/backend/internal/middleware/session.go) para confirmar los contratos de esta versión.

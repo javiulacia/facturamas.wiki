@@ -1,9 +1,33 @@
 ## Facturamas para macOS
 
-**Versión 1.7.0 · Apple Silicon · macOS 14 o posterior**
+**Versión 1.7.0** · Apple Silicon · macOS 14 o posterior
 
-Facturamas permite facturar como autónomo o sociedad, organizar los documentos de cada perfil y conservarlos en el Mac. Para crear tu primera factura, comienza con la [guía rápida](https://github.com/javiulacia/facturamas/blob/v1.7.0/GUIA_RAPIDA.md).
+Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
-- [Compilar e instalar](https://github.com/javiulacia/facturamas/blob/v1.7.0/README.md#compilar-e-instalar-en-macos)
-- [Configurar copias de seguridad](https://github.com/javiulacia/facturamas/blob/v1.7.0/desktop/README.md#copias-de-seguridad)
-- [Consultar versiones y cambios](https://github.com/javiulacia/facturamas/releases)
+**[Instalar Facturamas](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion)** · **[Emitir mi primera factura](https://github.com/javiulacia/facturamas/wiki/Primeros-pasos)** · **[Recuperar mis datos](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion)**
+
+Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
+
+## ¿Qué quieres hacer?
+
+| Tarea | Guía |
+| --- | --- |
+| Empezar de cero o recuperar un perfil al abrir la aplicación | [Primeros pasos](https://github.com/javiulacia/facturamas/wiki/Primeros-pasos) |
+| Configurar una sociedad o un autónomo, definir la serie y añadir el logotipo | [Perfiles y configuración](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion) |
+| Organizar las pestañas y entender la previsión anual | [Espacio de trabajo y atajos](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo) |
+| Crear una factura, registrar un cobro o descargar los PDF de un cliente en ZIP | [Facturas](https://github.com/javiulacia/facturamas/wiki/Facturas) |
+| Convertir una oferta en factura o emitir periódicamente | [Presupuestos y programaciones](https://github.com/javiulacia/facturamas/wiki/Presupuestos-y-programaciones) |
+| Guardar clientes, contactos, gastos y movimientos o consultar el calendario fiscal | [Agenda y finanzas](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas) |
+
+## Proteger y trasladar los datos
+
+- [Programar copias en iCloud Drive y restaurar un JSON](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion). Revisa el alcance de cada copia antes de confirmar. Una copia general antigua puede reemplazar todos los perfiles.
+- [Cambiar de Mac](https://github.com/javiulacia/facturamas/wiki/Cambiar-de-Mac). Pasa los perfiles al nuevo equipo y verifica los contadores y las próximas emisiones.
+- [Seguridad y datos](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos). Consulta cómo funcionan Touch ID, el bloqueo y las carpetas locales.
+- [Solución de problemas](https://github.com/javiulacia/facturamas/wiki/Solucion-de-problemas). Identifica fallos de instalación, apertura, descarga y recuperación.
+
+## Para quienes desarrollan Facturamas
+
+Empieza por la [arquitectura](https://github.com/javiulacia/facturamas/wiki/Arquitectura) para ver cómo se comunican Electron, React, Go y MongoDB. Consulta la [API local](https://github.com/javiulacia/facturamas/wiki/API-local) para trabajar con perfiles y documentos en un entorno de prueba.
+
+[Desarrollo y pruebas](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) · [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones) · [Historial de versiones](https://github.com/javiulacia/facturamas/wiki/Historial-de-versiones) · [Auditoría](https://github.com/javiulacia/facturamas/blob/v1.7.0/AUDITORIA.md)
