@@ -29,3 +29,11 @@ Evita modificar los archivos internos, especialmente mientras la aplicación est
 El bloqueo controla el acceso desde la aplicación. La autenticación de la sesión no cifra por sí sola la base de datos ni los archivos exportados. Los perfiles de facturación comparten la misma sesión de macOS. Una persona que desbloquee la aplicación puede cambiar de perfil. Protege también tu cuenta del Mac y el acceso a los PDF, ZIP y JSON que descargues.
 
 Puedes facturar sin conexión con la aplicación empaquetada. Algunas funciones utilizan la red, entre ellas la consulta de versiones disponibles, la descarga de un logotipo remoto y la sincronización de iCloud Drive cuando la configuras.
+
+## Límites del asistente local
+
+La preferencia para activar Apple Intelligence se guarda en el Mac por perfil. La disponibilidad se comprueba de nuevo en el propio equipo al desbloquear, al recuperar el foco y antes de generar una respuesta. Si no está disponible, los formularios manuales y la revisión bancaria siguen funcionando.
+
+El modelo recibe una petición de texto o el contenido extraído de un justificante. En las consultas solo interpreta la pregunta. La API calcula los informes y la interfaz muestra las facturas, sin incluirlas en la conversación con el modelo. El bloqueo interrumpe el proceso de generación. Las pestañas y sus borradores pueden seguir en memoria al desbloquear. Cierra la pestaña para descartar su contenido.
+
+Los atajos admiten únicamente cuatro destinos fijos. No permiten incluir instrucciones, datos de cliente ni importes en el enlace. Los recordatorios solo se copian al portapapeles al pulsar el botón correspondiente. Revisa el contenido antes de pegarlo en otra aplicación.

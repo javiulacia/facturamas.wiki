@@ -17,9 +17,9 @@ plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"
 plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist"
 ```
 
-El identificador debe seguir siendo `com.deepcom.facturamas`. Si cambias el motor de datos, revisa también la versión, la huella SHA-256, los avisos de licencia y la compatibilidad mínima en los [scripts de empaquetado](https://github.com/javiulacia/facturamas/tree/v1.11.0/desktop/scripts).
+El identificador debe seguir siendo `com.deepcom.facturamas`. Si cambias el motor de datos, revisa también la versión, la huella SHA-256, los avisos de licencia y la compatibilidad mínima en los [scripts de empaquetado](https://github.com/javiulacia/facturamas/tree/v2.0.0/desktop/scripts).
 
-La firma local ad hoc permite verificar la integridad del paquete local. Para una distribución externa de la aplicación compilada, consulta el [procedimiento independiente de Developer ID y notarización](https://github.com/javiulacia/facturamas/blob/v1.11.0/desktop/README.md#firma-y-notarización). Guarda certificados y credenciales fuera del repositorio.
+La firma local ad hoc permite verificar la integridad del paquete local. Para una distribución externa de la aplicación compilada, consulta el [procedimiento independiente de Developer ID y notarización](https://github.com/javiulacia/facturamas/blob/v2.0.0/desktop/README.md#firma-y-notarización). Guarda certificados y credenciales fuera del repositorio.
 
 ## Revisar el commit y etiquetar
 
@@ -74,3 +74,5 @@ git status --short --branch
 ```
 
 Actualiza las páginas afectadas, el historial y los enlaces a la etiqueta en las guías técnicas. Al cambiar de versión revisa también `Home.md`, `_Sidebar.md` y `_Footer.md`. Conserva las referencias históricas. Publica únicamente los Markdown de la wiki y comprueba la navegación en GitHub.
+
+Las ramas de versión `release/X.Y.Z` identifican las entregas desde la 1.8.0. Comprueba que cada etiqueta anotada apunta al mismo commit que su rama y que pertenece al historial de `main`. Publica conjuntamente las referencias del repositorio principal y comprueba por separado la actualización de la wiki y las notas de la release. Mantén fuera de Git las compilaciones de Swift, Electron y la extensión de Atajos.

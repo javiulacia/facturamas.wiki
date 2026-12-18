@@ -28,3 +28,7 @@ Pulsa **Guardar configuración** y espera el mensaje **Configuración guardada**
 Guarda los borradores antes de cambiar de perfil. El cambio cierra las pestañas actuales. En el menú inferior izquierdo, localiza el emisor por su nombre y su identificador fiscal. La marca de selección indica el perfil activo.
 
 **Configuración → Gestión de datos → Sincronizar clientes y contactos** añade las fichas que faltan en **todos** los perfiles y conserva las existentes. Es una acción puntual. Si necesitas mantener agendas separadas, evita esta opción. Las acciones de eliminación de esa pantalla son irreversibles y afectan al perfil seleccionado.
+
+## Apple Intelligence
+
+El estado del modelo local se consulta en **Configuración → Apple Intelligence**. Habilita el asistente por separado en cada perfil del Mac. La opción queda deshabilitada si el equipo, el sistema, el idioma o la descarga del modelo impiden utilizarlo. [Guía del asistente](https://github.com/javiulacia/facturamas/wiki/Asistente-local).

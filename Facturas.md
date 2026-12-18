@@ -30,3 +30,7 @@ Para descontar 10 € de la base al facturar por horas o días, pulsa **Añadir 
 Busca por **nombre del cliente**. Una búsqueda que solo coincide con el número de factura no activa la descarga conjunta. Si hay varias coincidencias, elige el cliente por su NIF y comprueba el recuento.
 
 Pulsa **Descargar todas**. El ZIP lleva el nombre del cliente y contiene un PDF por cada factura filtrada del perfil activo. Si algún PDF falla, la descarga se detiene para evitar entregar un ZIP incompleto.
+
+## Redacción y recordatorios
+
+Con [Apple Intelligence activado para el perfil](https://github.com/javiulacia/facturamas/wiki/Asistente-local), usa **Mejorar descripción** al escribir una línea y elige si deseas aplicar el cambio. Para una factura pendiente con importe positivo, abre su vista de lectura y pulsa **Redactar recordatorio de cobro**. El borrador se puede copiar o descartar. Ninguna de estas acciones cambia el estado de pago.
