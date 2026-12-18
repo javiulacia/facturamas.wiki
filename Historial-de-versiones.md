@@ -1,4 +1,4 @@
-La versión de referencia de esta wiki es [Facturamas 1.8.0](https://github.com/javiulacia/facturamas/releases/tag/v1.8.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+La versión de referencia de esta wiki es [Facturamas 1.9.0](https://github.com/javiulacia/facturamas/releases/tag/v1.9.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
 
 ## Cómo leer el historial
 
@@ -10,6 +10,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 | Versión | Cambio principal | Código |
 | --- | --- | --- |
+| 1.9.0 | Pregunta por importes, clientes y cobros en el asistente. Los informes separan las monedas y permiten abrir las facturas o descargar un ZIP de un solo cliente. | [v1.9.0](https://github.com/javiulacia/facturamas/tree/v1.9.0) |
 | 1.8.0 | El asistente local prepara borradores de facturas y presupuestos en una pestaña independiente. La activación es opcional por perfil y depende de la disponibilidad del modelo en el Mac. | [v1.8.0](https://github.com/javiulacia/facturamas/tree/v1.8.0) |
 | 1.7.1 | Listados a todo el ancho y formularios en pestañas independientes para Programaciones, Clientes y Contactos. | [v1.7.1](https://github.com/javiulacia/facturamas/tree/v1.7.1) |
 | 1.7.0 | Desarrollo exclusivo para macOS, retirada del instalador de Windows y actualización de las instrucciones de compilación. | [v1.7.0](https://github.com/javiulacia/facturamas/tree/v1.7.0) |
@@ -32,7 +33,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 ## Consultar o comparar las fuentes
 
-- [Ver los cambios entre v1.7.1 y v1.8.0](https://github.com/javiulacia/facturamas/compare/v1.7.1...v1.8.0).
+- [Ver los cambios entre v1.8.0 y v1.9.0](https://github.com/javiulacia/facturamas/compare/v1.8.0...v1.9.0).
 - [Ver los cambios entre v1.6.2 y v1.7.0](https://github.com/javiulacia/facturamas/compare/v1.6.2...v1.7.0).
 - [Consultar todas las etiquetas](https://github.com/javiulacia/facturamas/tags) y las [notas de publicación](https://github.com/javiulacia/facturamas/releases).
 - [Ver el historial de la rama principal](https://github.com/javiulacia/facturamas/commits/main/).
@@ -42,7 +43,7 @@ Para consultar las etiquetas de un clon existente y comparar dos revisiones sin 
 ```bash
 git fetch origin --tags
 git tag --list --sort=-v:refname
-git diff --stat v1.7.1..v1.8.0
+git diff --stat v1.8.0..v1.9.0
 ```
 
 El procedimiento para añadir futuras versiones se explica en [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones).

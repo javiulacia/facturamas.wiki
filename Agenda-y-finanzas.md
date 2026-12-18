@@ -36,7 +36,7 @@ Combina el buscador con **Mes** para acotar la lista. **Total** en Gastos y **Ne
 
 ### Consultar justificantes
 
-Si una [copia restaurada](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye el justificante, usa **PDF** en la fila del gasto o en **Detalle**. En la versión 1.8.0 el formulario de gasto no permite subir un PDF nuevo. En **Banco**, los registros que conservan información adicional permiten consultar **Datos originales del banco**.
+Si una [copia restaurada](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye el justificante, usa **PDF** en la fila del gasto o en **Detalle**. En la versión 1.9.0 el formulario de gasto no permite subir un PDF nuevo. En **Banco**, los registros que conservan información adicional permiten consultar **Datos originales del banco**.
 
 ## Calendario fiscal
 
