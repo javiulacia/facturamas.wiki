@@ -16,3 +16,11 @@ En **Asistente → Consultar facturas** escribe una pregunta completa. Prueba «
 - Las fechas se refieren a la emisión. Un mes sin año usa el año actual. Los importes son los totales finales en cada moneda. Una factura vencida sigue pendiente y su plazo ya ha pasado.
 - El filtro de cliente busca parte del nombre o NIF. Abre una fila para consultar el documento o pulsa **Descargar ZIP** si todas las filas son del mismo cliente.
 - Cada pregunta parte de cero. La pestaña conserva las últimas cinco respuestas hasta que salgas del modo de consulta o pulses **Limpiar conversación**. Repite la pregunta para actualizar los datos.
+
+## Digitalizar gastos
+
+En **Gastos**, pulsa **Digitalizar con IA** o arrastra un único PDF, PNG o JPEG al recuadro. El límite es de 6 MiB, tres páginas para un PDF y 24 megapíxeles con un máximo de 8192 píxeles por lado para imágenes. Usa un documento por gasto.
+
+Comprueba el proveedor, el NIF, el número, la fecha, la moneda, la base, el IVA, el total y la categoría propuesta. Si faltan campos, complétalos antes de pulsar **Guardar**. También puedes cancelar la lectura o introducir el gasto manualmente.
+
+La digitalización conserva solo los campos que confirmas. Guarda el justificante original aparte. Los PDF existentes de copias restauradas siguen disponibles.

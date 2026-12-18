@@ -27,7 +27,7 @@ Facturamas compara los clientes por identificador fiscal cuando está disponible
 
 | Acción | Datos obligatorios | Datos adicionales |
 | --- | --- | --- |
-| **Gastos → Nuevo gasto** | Proveedor, fecha, total y moneda | NIF, base imponible e importe de IVA |
+| **Gastos → Nuevo gasto** | Proveedor, fecha, total y moneda | NIF, número de factura, categoría, base imponible e importe de IVA |
 | **Banco → Nuevo movimiento** | Concepto, fecha, total y moneda | Cuenta y referencia |
 
 Escribe la moneda con tres letras, por ejemplo `EUR`. Introduce el total directamente y pulsa **Guardar**. Desde **Detalle** puedes corregir un registro o eliminarlo con confirmación. Al eliminar un gasto se borra también su posible adjunto.
@@ -36,7 +36,7 @@ Combina el buscador con **Mes** para acotar la lista. **Total** en Gastos y **Ne
 
 ### Consultar justificantes
 
-Si una [copia restaurada](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye el justificante, usa **PDF** en la fila del gasto o en **Detalle**. En la versión 1.9.0 el formulario de gasto no permite subir un PDF nuevo. En **Banco**, los registros que conservan información adicional permiten consultar **Datos originales del banco**.
+Si una [copia restaurada](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye el justificante, usa **PDF** en la fila del gasto o en **Detalle**. En un Mac compatible, [Digitalizar con IA](https://github.com/javiulacia/facturamas/wiki/Asistente-local) rellena el formulario desde un justificante sin almacenar el archivo original. En **Banco**, los registros que conservan información adicional permiten consultar **Datos originales del banco**.
 
 ## Calendario fiscal
 
