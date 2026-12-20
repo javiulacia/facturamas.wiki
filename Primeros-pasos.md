@@ -29,6 +29,6 @@ Para preparar una oferta antes de emitir, usa [Presupuestos](https://github.com/
 
 ## Antes de terminar
 
-- Abre **Resumen** y comprueba que el importe aparece en el año y la moneda esperados.
+- En [Resumen](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo#resumen-trimestral), elige el año, el trimestre y la moneda de la factura. Comprueba su base en **Facturado sin IVA** y su importe final en **Total facturas**.
 - Descarga la primera [copia del perfil](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) y, si usas iCloud Drive, configura las siguientes.
 - Usa **⌃⌘L** para bloquear temporalmente. Guarda los formularios antes de cerrar la ventana o salir con **⌘Q**.

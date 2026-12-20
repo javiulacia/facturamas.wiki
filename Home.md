@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 2.3.0](https://github.com/javiulacia/facturamas/releases/tag/v2.3.0)** · Apple Silicon · macOS 14 o posterior
+**[Versión 2.4.0](https://github.com/javiulacia/facturamas/releases/tag/v2.4.0)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,9 +8,11 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 2.3.0
+## Novedades de la 2.4.0
 
-Compras con tratamientos específicos, anticipos de clientes y conciliación posterior con el banco. Nuevas hojas de trabajo para el criterio de caja y la estimación objetiva. [Guía de contabilidad](https://github.com/javiulacia/facturamas/wiki/Contabilidad).
+- El [Resumen trimestral](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo#resumen-trimestral) separa las divisas y permite consultar la facturación, el IVA y los cobros vencidos o próximos.
+- **Configuración contable** aparece junto a **Perfil y facturación** en [Configuración](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion#configuración-contable).
+- Haz clic derecho en una pestaña para **Cerrar a la derecha** o **Cerrar todas**. Si vas a descartar borradores, puedes cancelar el cierre.
 
 ## ¿Qué quieres hacer?
 
@@ -19,7 +21,8 @@ Compras con tratamientos específicos, anticipos de clientes y conciliación pos
 | Activar Apple Intelligence en un Mac compatible | [Asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local) |
 | Empezar de cero o recuperar un perfil al abrir la aplicación | [Primeros pasos](https://github.com/javiulacia/facturamas/wiki/Primeros-pasos) |
 | Configurar una sociedad o un autónomo, definir la serie y añadir el logotipo | [Perfiles y configuración](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion) |
-| Organizar las pestañas y entender la previsión anual | [Espacio de trabajo y atajos](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo) |
+| Activar los libros, consultar el Diario y revisar cierres | [Contabilidad](https://github.com/javiulacia/facturamas/wiki/Contabilidad) |
+| Organizar las pestañas, revisar el trimestre y entender la previsión anual | [Espacio de trabajo y atajos](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo) |
 | Crear una factura, registrar un cobro o descargar los PDF de un cliente en ZIP | [Facturas](https://github.com/javiulacia/facturamas/wiki/Facturas) |
 | Convertir una oferta en factura o emitir periódicamente | [Presupuestos y programaciones](https://github.com/javiulacia/facturamas/wiki/Presupuestos-y-programaciones) |
 | Guardar clientes, contactos, gastos y movimientos o consultar el calendario fiscal | [Agenda y finanzas](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas) |
@@ -35,4 +38,4 @@ Compras con tratamientos específicos, anticipos de clientes y conciliación pos
 
 Empieza por la [arquitectura](https://github.com/javiulacia/facturamas/wiki/Arquitectura) para ver cómo se comunican Electron, React, Go y MongoDB. Consulta la [API local](https://github.com/javiulacia/facturamas/wiki/API-local) para trabajar con perfiles y documentos en un entorno de prueba.
 
-[Desarrollo y pruebas](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) · [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones) · [Historial de versiones](https://github.com/javiulacia/facturamas/wiki/Historial-de-versiones) · [Auditoría](https://github.com/javiulacia/facturamas/blob/v2.3.0/AUDITORIA.md)
+[Desarrollo y pruebas](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) · [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones) · [Historial de versiones](https://github.com/javiulacia/facturamas/wiki/Historial-de-versiones) · [Auditoría](https://github.com/javiulacia/facturamas/blob/v2.4.0/AUDITORIA.md)

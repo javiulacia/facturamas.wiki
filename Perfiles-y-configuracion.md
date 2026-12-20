@@ -23,6 +23,16 @@ Para añadir un logotipo, indica la URL pública directa de una imagen PNG, JPEG
 
 Pulsa **Guardar configuración** y espera el mensaje **Configuración guardada**. Las preferencias de [copias de seguridad](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) se guardan por separado.
 
+## Configuración contable
+
+Pulsa **⌘,** y elige la segunda pestaña, **Configuración contable**. Los accesos anteriores a esta sección siguen funcionando. Puedes alternar entre ella y **Perfil y facturación** sin perder lo escrito. Un punto marca los apartados con cambios pendientes. Guarda cada formulario por separado antes de cerrar.
+
+1. Comprueba el nombre del perfil. En **Actividad y ejercicio** revisa la actividad, la fecha de inicio de los libros y el primer mes del ejercicio.
+2. En **Cuentas y registro → Plan contable** puedes elegir **Plan General de Contabilidad** o **PGC de Pymes**. Revisa la cuenta bancaria y las opciones de registro y de revisión del IVA.
+3. Pulsa **Activar contabilidad** para iniciar los libros en euros de ese perfil. Si ya están activos, pulsa **Guardar configuración** para aplicar los cambios. **Ver cuentas** abre las cuentas del perfil.
+
+Si existen asientos, inmovilizado o cierres, quedan bloqueados el inicio, el régimen, el primer mes del ejercicio y el plan contable. Consulta la [guía de contabilidad](https://github.com/javiulacia/facturamas/wiki/Contabilidad) antes de activar los libros.
+
 ## Cambiar de perfil y compartir la agenda
 
 Guarda los borradores antes de cambiar de perfil. El cambio cierra las pestañas actuales. En el menú inferior izquierdo, localiza el emisor por su nombre y su identificador fiscal. La marca de selección indica el perfil activo.

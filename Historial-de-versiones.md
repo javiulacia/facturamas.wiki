@@ -1,4 +1,4 @@
-La versión de referencia de esta wiki es [Facturamas 2.3.0](https://github.com/javiulacia/facturamas/releases/tag/v2.3.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+La versión de referencia de esta wiki es [Facturamas 2.4.0](https://github.com/javiulacia/facturamas/releases/tag/v2.4.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
 
 ## Cómo leer el historial
 
@@ -10,6 +10,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 | Versión | Cambio principal | Código |
 | --- | --- | --- |
+| 2.4.0 | Resumen trimestral por moneda, saldos y vencimientos de cobro. Pestaña de configuración contable y cierre de varias pestañas a la vez. | [v2.4.0](https://github.com/javiulacia/facturamas/tree/v2.4.0) |
 | 2.3.0 | Compras con tratamientos específicos, anticipos de clientes y conciliación posterior con el banco. Nuevas hojas de trabajo para el criterio de caja y la estimación objetiva. | [v2.3.0](https://github.com/javiulacia/facturamas/tree/v2.3.0) |
 | 2.2.0 | La contabilidad incorpora inmovilizado, amortización, existencias, periodificaciones, informes comparativos y una operación conjunta de regularización, cierre y apertura. | [v2.2.0](https://github.com/javiulacia/facturamas/tree/v2.2.0) |
 | 2.1.0 | Diario, Mayor, sumas y saldos, facturas recibidas, proveedores y conciliación por perfil. Las copias v5 conservan el historial y los vínculos con facturas, gastos y banco. | [v2.1.0](https://github.com/javiulacia/facturamas/tree/v2.1.0) |
