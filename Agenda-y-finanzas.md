@@ -45,3 +45,7 @@ La vista **Calendario fiscal** muestra una guía orientativa de 2026 según el t
 ### Revisar conciliación
 
 En **Banco** abre **Revisar conciliación**. Compara los ingresos con facturas pendientes de la misma moneda e importe emitidas hasta esa fecha. El número de factura tiene prioridad sobre el nombre o NIF. Revisa las ambigüedades en **Avisos** y las entradas sin asociar en **Ingresos sin coincidencia**. Ninguna sugerencia modifica el estado de cobro.
+
+## Vincular movimientos a la contabilidad
+
+Con el perfil contable activo, entra en **Revisión contable** y elige el movimiento. Si el cobro o pago ya figura en el Diario, puedes vincularlo cuando coinciden la fecha y el importe neto. También puedes distribuirlo entre facturas y registrar una comisión. En **Cobros y pagos** puedes consultar el vínculo y justificar su retirada si se creó después del asiento. [Guía de contabilidad](https://github.com/javiulacia/facturamas/wiki/Contabilidad).

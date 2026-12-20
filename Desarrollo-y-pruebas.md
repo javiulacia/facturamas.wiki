@@ -2,7 +2,7 @@ Elige el entorno según el cambio que vas a probar. Para modificar un formulario
 
 ## Preparar el entorno
 
-Trabaja desde la raíz de un clon del proyecto. La versión 2.2.0 utiliza macOS 14 o posterior en Apple Silicon, las herramientas de línea de comandos de Xcode, Node.js 24 o posterior con npm y Go 1.26 o posterior.
+Trabaja desde la raíz de un clon del proyecto. La versión 2.3.0 utiliza macOS 14 o posterior en Apple Silicon, las herramientas de línea de comandos de Xcode, Node.js 24 o posterior con npm y Go 1.26 o posterior.
 
 ```bash
 npm ci --prefix frontend
@@ -39,7 +39,7 @@ VITE_API_URL=http://127.0.0.1:3000/api npm run dev --prefix frontend
 
 Abre la dirección indicada por Vite. Si eliges otro puerto, incluye el origen correspondiente en `CORS_ALLOWED_ORIGINS` al arrancar Go.
 
-Como alternativa, `./start.sh` levanta los tres servicios con Docker Compose y sus propios volúmenes. Si ya hay contenedores antiguos, revisa antes la [migración de logotipos](https://github.com/javiulacia/facturamas/blob/v2.2.0/README.md#migración-de-docker).
+Como alternativa, `./start.sh` levanta los tres servicios con Docker Compose y sus propios volúmenes. Si ya hay contenedores antiguos, revisa antes la [migración de logotipos](https://github.com/javiulacia/facturamas/blob/v2.3.0/README.md#migración-de-docker).
 
 ## Probar el escritorio
 
@@ -58,7 +58,7 @@ export FACTURAMAS_TEST_MONGOD="$PWD/desktop/out/Facturamas-darwin-arm64/Facturam
 test -x "$FACTURAMAS_TEST_MONGOD" && bash scripts/check.sh
 ```
 
-La variable debe apuntar al **ejecutable**. Las [pruebas de integración](https://github.com/javiulacia/facturamas/blob/v2.2.0/backend/internal/services/profile_backup_mongo_test.go) arrancan una instancia temporal en un puerto libre y crean sus propios datos.
+La variable debe apuntar al **ejecutable**. Las [pruebas de integración](https://github.com/javiulacia/facturamas/blob/v2.3.0/backend/internal/services/profile_backup_mongo_test.go) arrancan una instancia temporal en un puerto libre y crean sus propios datos.
 
 Para aislar un fallo, ejecuta desde la raíz el comando más específico.
 
@@ -71,9 +71,9 @@ Para aislar un fallo, ejecuta desde la raíz el comando más específico.
 | Integridad de facturas con MongoDB temporal | `go -C backend test -race -count=1 ./internal/services -run TestInvoiceIntegrityMongo -v` |
 | Sesión, servidor local y copias | `npm run test:mac --prefix desktop` |
 
-Las [pruebas de navegación](https://github.com/javiulacia/facturamas/blob/v2.2.0/frontend/src/pages/RecordNavigation.test.tsx) usan respuestas simuladas para comprobar que una edición mantiene el filtro del listado, que cancelar protege los borradores y que una lectura fallida impide sobrescribir una ficha. Para probar la interfaz a mano, busca una ficha, ábrela y cambia de pestaña antes de guardarla. Vuelve al borrador y confirma que mantiene lo escrito. Reduce el ancho de la ventana para comprobar la presentación en tarjetas.
+Las [pruebas de navegación](https://github.com/javiulacia/facturamas/blob/v2.3.0/frontend/src/pages/RecordNavigation.test.tsx) usan respuestas simuladas para comprobar que una edición mantiene el filtro del listado, que cancelar protege los borradores y que una lectura fallida impide sobrescribir una ficha. Para probar la interfaz a mano, busca una ficha, ábrela y cambia de pestaña antes de guardarla. Vuelve al borrador y confirma que mantiene lo escrito. Reduce el ancho de la ventana para comprobar la presentación en tarjetas.
 
-Antes de [publicar una versión](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones), ejecuta `bash scripts/check.sh --audit` con `govulncheck` en el PATH y conexión a internet. Esta opción añade el análisis de Go y las auditorías completas de npm de ambos proyectos. El [script de verificación](https://github.com/javiulacia/facturamas/blob/v2.2.0/scripts/check.sh) contiene la secuencia exacta de comprobaciones.
+Antes de [publicar una versión](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones), ejecuta `bash scripts/check.sh --audit` con `govulncheck` en el PATH y conexión a internet. Esta opción añade el análisis de Go y las auditorías completas de npm de ambos proyectos. El [script de verificación](https://github.com/javiulacia/facturamas/blob/v2.3.0/scripts/check.sh) contiene la secuencia exacta de comprobaciones.
 
 ## Pruebas del modelo local
 
@@ -84,3 +84,14 @@ Desde desktop ejecuta `npm run build:assistant` y luego `FACTURAMAS_TEST_MODEL=1
 ## Probar Atajos
 
 Compila con Xcode completo. Tras empaquetar, comprueba la firma y la presencia de `Contents/Extensions/FacturamasIntents.appex`. El proceso de compilación comprueba las cuatro acciones en los metadatos. La prueba `npm run test:mac:assistant --prefix desktop` simula la apertura desde el sistema en una ventana aislada. Para probar Siri de extremo a extremo, instala la aplicación, ábrela y espera a que Atajos registre las acciones. Comprueba las [frases y los enlaces](https://github.com/javiulacia/facturamas/wiki/Asistente-local) después de desbloquear.
+
+## Pruebas contables
+
+Desde la raíz, ejecuta `bash scripts/check.sh` con `FACTURAMAS_TEST_MONGOD` apuntando al binario local de MongoDB para incluir la batería de integración. El ejecutable debe poder escuchar en una dirección local temporal. Las pruebas crean sus propias carpetas de datos.
+
+- `TestAcceptance` comprueba netos, IVA, sumas y saldos en cinco modalidades de perfil.
+- `TestLedgerRecoveryAndIsolationMongo` simula un corte, una operación con revisión obsoleta y una restauración selectiva con dos perfiles.
+- `TestYearEndAndFollowingYear` reconstruye el cierre y verifica la apertura en dos calendarios.
+- `TestAdvanceAndLateBankStatement` y `TestSpecialPurchases` verifican anticipos, conciliación, divisas, impuestos, reversiones y repetición del historial.
+
+El [plan y el seguimiento por versión](https://github.com/javiulacia/facturamas/blob/main/PLAN_CONTABILIDAD.md) distinguen los controles probados del trabajo de validación profesional pendiente.
