@@ -1,4 +1,4 @@
-La versión de referencia de esta wiki es [Facturamas 2.1.0](https://github.com/javiulacia/facturamas/releases/tag/v2.1.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+La versión de referencia de esta wiki es [Facturamas 2.2.0](https://github.com/javiulacia/facturamas/releases/tag/v2.2.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
 
 ## Cómo leer el historial
 
@@ -10,6 +10,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 | Versión | Cambio principal | Código |
 | --- | --- | --- |
+| 2.2.0 | La contabilidad incorpora inmovilizado, amortización, existencias, periodificaciones, informes comparativos y una operación conjunta de regularización, cierre y apertura. | [v2.2.0](https://github.com/javiulacia/facturamas/tree/v2.2.0) |
 | 2.1.0 | Diario, Mayor, sumas y saldos, facturas recibidas, proveedores y conciliación por perfil. Las copias v5 conservan el historial y los vínculos con facturas, gastos y banco. | [v2.1.0](https://github.com/javiulacia/facturamas/tree/v2.1.0) |
 | 2.0.0 | Cuatro acciones de Siri y Atajos abren el asistente de Facturamas. Puedes mejorar las descripciones de facturas y presupuestos y redactar recordatorios para facturas pendientes. La aplicación no envía mensajes. | [v2.0.0](https://github.com/javiulacia/facturamas/tree/v2.0.0) |
 | 1.11.0 | Banco sugiere coincidencias con facturas pendientes y señala posibles duplicados. El asistente compara dos ejercicios y prepara programaciones semanales o mensuales en pausa. | [v1.11.0](https://github.com/javiulacia/facturamas/tree/v1.11.0) |
