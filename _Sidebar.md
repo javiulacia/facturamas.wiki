@@ -1,6 +1,6 @@
 [**Facturamas · Inicio**](https://github.com/javiulacia/facturamas/wiki/Home)
 
-[Novedades de la 2.0.0](https://github.com/javiulacia/facturamas/releases/tag/v2.0.0)
+[Novedades de la 2.1.0](https://github.com/javiulacia/facturamas/releases/tag/v2.1.0)
 
 **Empezar**
 
@@ -10,6 +10,8 @@
 - [Perfiles y configuración](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion)
 
 **Trabajo diario**
+
+- [Contabilidad, libros y cierres](https://github.com/javiulacia/facturamas/wiki/Contabilidad)
 
 - [Asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local)
 

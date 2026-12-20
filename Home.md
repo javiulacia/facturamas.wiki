@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 2.0.0](https://github.com/javiulacia/facturamas/releases/tag/v2.0.0)** · Apple Silicon · macOS 14 o posterior
+**[Versión 2.1.0](https://github.com/javiulacia/facturamas/releases/tag/v2.1.0)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,9 +8,9 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 2.0.0
+## Novedades de la 2.1.0
 
-Cuatro acciones de Siri y Atajos abren el asistente de Facturamas. Puedes mejorar las descripciones de facturas y presupuestos y redactar recordatorios para facturas pendientes. La aplicación no envía mensajes. [Ver instrucciones](https://github.com/javiulacia/facturamas/wiki/Asistente-local).
+Diario, Mayor, sumas y saldos, facturas recibidas, proveedores y conciliación por perfil. Las copias v5 conservan el historial y los vínculos con facturas, gastos y banco. [Guía de contabilidad](https://github.com/javiulacia/facturamas/wiki/Contabilidad).
 
 ## ¿Qué quieres hacer?
 
@@ -35,4 +35,4 @@ Cuatro acciones de Siri y Atajos abren el asistente de Facturamas. Puedes mejora
 
 Empieza por la [arquitectura](https://github.com/javiulacia/facturamas/wiki/Arquitectura) para ver cómo se comunican Electron, React, Go y MongoDB. Consulta la [API local](https://github.com/javiulacia/facturamas/wiki/API-local) para trabajar con perfiles y documentos en un entorno de prueba.
 
-[Desarrollo y pruebas](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) · [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones) · [Historial de versiones](https://github.com/javiulacia/facturamas/wiki/Historial-de-versiones) · [Auditoría](https://github.com/javiulacia/facturamas/blob/v2.0.0/AUDITORIA.md)
+[Desarrollo y pruebas](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) · [Publicación de versiones](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones) · [Historial de versiones](https://github.com/javiulacia/facturamas/wiki/Historial-de-versiones) · [Auditoría](https://github.com/javiulacia/facturamas/blob/v2.1.0/AUDITORIA.md)

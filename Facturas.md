@@ -1,3 +1,5 @@
+**Perfiles con contabilidad activada** · Registra los pagos en [Cobros y pagos](https://github.com/javiulacia/facturamas/wiki/Contabilidad). La factura emitida queda protegida frente a edición y borrado. Las instrucciones de cambio manual del estado corresponden a perfiles sin contabilidad.
+
 Para emitir una factura, comprueba el perfil activo y selecciona un [cliente guardado en la agenda](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas). El perfil determina quién factura, la moneda inicial y la serie de numeración.
 
 ## Emitir una factura

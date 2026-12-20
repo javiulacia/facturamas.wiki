@@ -33,4 +33,4 @@ Si la aplicación estaba cerrada o bloqueada, el siguiente desbloqueo comprueba 
 
 Tras la recarga, comprueba los documentos y las programaciones. En un Mac nuevo, configura de nuevo las copias de iCloud Drive.
 
-La importación admite formatos compatibles de las versiones 1 a 4 del JSON. El formato individual corresponde a la versión 4. El límite de importación es 512 MiB y cada PDF adjunto admite hasta 15 MiB. Si falla, conserva el archivo original y consulta [Solución de problemas](https://github.com/javiulacia/facturamas/wiki/Solucion-de-problemas).
+La importación admite formatos compatibles de las versiones 1 a 5 del JSON. El formato individual corresponde a la versión 5 y conserva el historial contable. Restaurar una copia anterior que eliminaría parte de ese historial o reduciría la numeración queda bloqueado. El límite de importación es 512 MiB y cada PDF adjunto admite hasta 15 MiB. Si falla, conserva el archivo original y consulta [Solución de problemas](https://github.com/javiulacia/facturamas/wiki/Solucion-de-problemas).
