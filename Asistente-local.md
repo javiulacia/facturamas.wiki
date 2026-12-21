@@ -179,4 +179,10 @@ Activa **Configuración → Apple Intelligence → Memoria** y pulsa **Elegir cl
 
 **Olvidar** elimina una preferencia y **Borrar memoria del perfil** elimina todas las del perfil actual. Desactivar la memoria conserva los datos. Se guardan en el almacenamiento local de la aplicación, fuera de las copias JSON. Una restauración desde la interfaz borra las preferencias afectadas. No se guarda la conversación ni se entrena el modelo de Apple.
 
-[Arquitectura y límites de la versión 3.7.0](https://github.com/javiulacia/facturamas/blob/v3.7.0/ARQUITECTURA_IA.md)
+### Trabajos similares con fuentes verificables (3.8.0)
+
+Abre **Conceptos** y escribe, por ejemplo, «formación en idiomas». Acota las fechas si lo necesitas. Puedes desactivar los sinónimos. Las coincidencias directas aparecen primero. Las aproximadas indican qué término las ha encontrado. Abre el número de factura para revisar el origen y la tarifa.
+
+Con una ficha verificada y el concepto vacío en un borrador de una sola línea, pulsa **Usar solo concepto** sobre una factura de ese cliente. Se conserva el precio del borrador. El modelo recibe únicamente el texto que escribes para buscar. Las líneas históricas se comparan en la aplicación.
+
+[Arquitectura y límites de la versión 3.8.0](https://github.com/javiulacia/facturamas/blob/v3.8.0/ARQUITECTURA_IA.md)

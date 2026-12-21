@@ -1,4 +1,4 @@
-La versión de referencia de esta wiki es [Facturamas 3.7.0](https://github.com/javiulacia/facturamas/releases/tag/v3.7.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+La versión de referencia de esta wiki es [Facturamas 3.8.0](https://github.com/javiulacia/facturamas/releases/tag/v3.8.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
 
 ## Cómo leer el historial
 
@@ -10,6 +10,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 | Versión | Cambio principal | Código |
 | --- | --- | --- |
+| 3.8.0 | Consulta conceptos ya facturados por fecha y cliente. Apple Intelligence puede proponer sinónimos en el Mac y Facturamas localiza las líneas originales. | [v3.8.0](https://github.com/javiulacia/facturamas/tree/v3.8.0) |
 | 3.7.0 | Guarda alias, conceptos, tarifas, plazos y una despedida para los recordatorios. Cada perfil controla sus preferencias en este Mac. | [v3.7.0](https://github.com/javiulacia/facturamas/tree/v3.7.0) |
 | 3.6.0 | Busca en once categorías del perfil desde el chat. Las coincidencias aproximadas requieren que confirmes la ficha antes de usarla. | [v3.6.0](https://github.com/javiulacia/facturamas/tree/v3.6.0) |
 | 3.5.0 | Mantén un borrador, una búsqueda y consultas abiertas en la misma conversación. Puedes volver a una tarea y deshacer hasta diez cambios del borrador. | [v3.5.0](https://github.com/javiulacia/facturamas/tree/v3.5.0) |
