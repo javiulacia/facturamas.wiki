@@ -1,4 +1,4 @@
-La versión de referencia de esta wiki es [Facturamas 2.6.0](https://github.com/javiulacia/facturamas/releases/tag/v2.6.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+La versión de referencia de esta wiki es [Facturamas 2.7.0](https://github.com/javiulacia/facturamas/releases/tag/v2.7.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
 
 ## Cómo leer el historial
 
@@ -10,6 +10,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 | Versión | Cambio principal | Código |
 | --- | --- | --- |
+| 2.7.0 | El asistente busca clientes y facturas por número, lista presupuestos abiertos y muestra próximas programaciones. | [v2.7.0](https://github.com/javiulacia/facturamas/tree/v2.7.0) |
 | 2.6.0 | El chat distingue consultas, facturas, presupuestos y programaciones. Mantiene los modos manuales y los accesos de Atajos. | [v2.6.0](https://github.com/javiulacia/facturamas/tree/v2.6.0) |
 | 2.5.0 | El asistente interpreta precios cerrados, horas fraccionarias y preguntas de seguimiento por cliente y periodo. | [v2.5.0](https://github.com/javiulacia/facturamas/tree/v2.5.0) |
 | 2.4.0 | Resumen trimestral por moneda, saldos y vencimientos de cobro. Pestaña de configuración contable y cierre de varias pestañas a la vez. | [v2.4.0](https://github.com/javiulacia/facturamas/tree/v2.4.0) |

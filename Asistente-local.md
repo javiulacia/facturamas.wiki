@@ -15,6 +15,19 @@ Abre **Asistente → Chat**. Escribe una petición y pulsa **Enviar** o **⌘ In
 
 El chat identifica la tarea en este Mac y muestra una propuesta con los datos que haya entendido. Pulsa **Revisar** para abrir el formulario. Si la interpretación es incorrecta, reformula la petición o elige uno de los modos específicos. El chat no envía, guarda, cobra ni borra documentos. **Cancelar** detiene la solicitud. **Limpiar conversación** retira las respuestas de esa pestaña.
 
+## Consultar datos del perfil
+
+En **Chat** y **Consultar facturas**, pulsa un ejemplo para cargarlo en el cuadro de texto. Puedes editarlo antes de enviarlo. Las consultas de la tabla leen datos del perfil activo y muestran hasta 20 coincidencias. Pulsa una fila para abrir la ficha o el documento.
+
+| Petición | Qué muestra |
+| --- | --- |
+| Busca al cliente Taller Norte | Nombre, NIF y correo. Puedes buscar también por NIF o correo. |
+| ¿Está cobrada la factura n.º 28? | Estado actual y total final de cada coincidencia. Para distinguir series escribe el número completo. |
+| ¿Qué presupuestos tengo abiertos? | Borradores, enviados y aceptados sin convertir. Para ver solo los enviados, pide «Presupuestos pendientes de respuesta». |
+| Próximas programaciones | Siguiente fecha de cada programación activa, incluidas las atrasadas. La consulta no ejecuta la emisión. |
+
+Estas consultas no envían fichas al modelo. Al cambiar de tarea termina el contexto de la consulta anterior. Para actualizar los resultados, repite la petición.
+
 ## Consultas de facturación
 
 En **Asistente → Consultar facturas** puedes preguntar «¿Cuánto facturé sin IVA a Taller Norte en octubre de 2025?» y continuar con «¿Y en noviembre?» o «¿Y solo las pendientes?». La pestaña conserva los filtros anteriores que no cambies en la continuación. Una pregunta independiente como «¿Cuánto me deben?» inicia otra consulta. Comprueba los filtros y el tipo de importe encima de cada resultado.
