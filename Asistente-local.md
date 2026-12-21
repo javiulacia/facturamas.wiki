@@ -167,4 +167,10 @@ Prepara un presupuesto, busca una ficha y consulta tus ventas. Pulsa **Borrador*
 
 Al pasar a otro modo del asistente, el chat y la consulta de facturas conservan por separado su estado en la pestaña. **Limpiar conversación** vacía el modo actual. Al cerrar la pestaña o cambiar de perfil se descarta la conversación.
 
-[Arquitectura y límites de la versión 3.5.0](https://github.com/javiulacia/facturamas/blob/v3.5.0/ARQUITECTURA_IA.md)
+### Buscador local y selección de clientes (3.6.0)
+
+Pulsa **Buscar**, escribe parte del nombre, el NIF, un número de documento o un concepto y filtra por categoría. Abre el resultado o elige un cliente para el borrador. Puedes recorrer los resultados con las flechas y cerrar con Escape sin perder el mensaje que estabas escribiendo.
+
+La búsqueda tiene en cuenta acentos, formas jurídicas y errores tipográficos. Las sugerencias ambiguas se muestran para elegir. Banco, gastos y proveedores abren el listado correspondiente. Si una fuente no responde, el panel lo indica y permite reintentar. El índice temporal se descarta al cerrar el buscador.
+
+[Arquitectura y límites de la versión 3.6.0](https://github.com/javiulacia/facturamas/blob/v3.6.0/ARQUITECTURA_IA.md)
