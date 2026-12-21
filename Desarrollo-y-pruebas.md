@@ -2,7 +2,7 @@ Elige el entorno según el cambio que vas a probar. Para modificar un formulario
 
 ## Preparar el entorno
 
-Trabaja desde la raíz de un clon del proyecto. La versión 3.1.0 utiliza macOS 14 o posterior en Apple Silicon, las herramientas de línea de comandos de Xcode, Node.js 24 o posterior con npm y Go 1.26 o posterior.
+Trabaja desde la raíz de un clon del proyecto. La versión 3.2.0 utiliza macOS 14 o posterior en Apple Silicon, las herramientas de línea de comandos de Xcode, Node.js 24 o posterior con npm y Go 1.26 o posterior.
 
 ```bash
 npm ci --prefix frontend
@@ -39,7 +39,7 @@ VITE_API_URL=http://127.0.0.1:3000/api npm run dev --prefix frontend
 
 Abre la dirección indicada por Vite. Si eliges otro puerto, incluye el origen correspondiente en `CORS_ALLOWED_ORIGINS` al arrancar Go.
 
-Como alternativa, `./start.sh` levanta los tres servicios con Docker Compose y sus propios volúmenes. Si ya hay contenedores antiguos, revisa antes la [migración de logotipos](https://github.com/javiulacia/facturamas/blob/v3.1.0/README.md#migración-de-docker).
+Como alternativa, `./start.sh` levanta los tres servicios con Docker Compose y sus propios volúmenes. Si ya hay contenedores antiguos, revisa antes la [migración de logotipos](https://github.com/javiulacia/facturamas/blob/v3.2.0/README.md#migración-de-docker).
 
 ## Probar el escritorio
 
@@ -58,7 +58,7 @@ export FACTURAMAS_TEST_MONGOD="$PWD/desktop/out/Facturamas-darwin-arm64/Facturam
 test -x "$FACTURAMAS_TEST_MONGOD" && bash scripts/check.sh
 ```
 
-La variable debe apuntar al **ejecutable**. Las [pruebas de integración](https://github.com/javiulacia/facturamas/blob/v3.1.0/backend/internal/services/profile_backup_mongo_test.go) arrancan una instancia temporal en un puerto libre y crean sus propios datos.
+La variable debe apuntar al **ejecutable**. Las [pruebas de integración](https://github.com/javiulacia/facturamas/blob/v3.2.0/backend/internal/services/profile_backup_mongo_test.go) arrancan una instancia temporal en un puerto libre y crean sus propios datos.
 
 Para aislar un fallo, ejecuta desde la raíz el comando más específico.
 
@@ -73,9 +73,9 @@ Para aislar un fallo, ejecuta desde la raíz el comando más específico.
 | Integridad de facturas con MongoDB temporal | `go -C backend test -race -count=1 ./internal/services -run TestInvoiceIntegrityMongo -v` |
 | Sesión, servidor local y copias | `npm run test:mac --prefix desktop` |
 
-Las [pruebas de navegación](https://github.com/javiulacia/facturamas/blob/v3.1.0/frontend/src/pages/RecordNavigation.test.tsx) usan respuestas simuladas para comprobar que una edición mantiene el filtro del listado, que cancelar protege los borradores y que una lectura fallida impide sobrescribir una ficha. Para probar la interfaz a mano, busca una ficha, ábrela y cambia de pestaña antes de guardarla. Vuelve al borrador y confirma que mantiene lo escrito. Reduce el ancho de la ventana para comprobar la presentación en tarjetas.
+Las [pruebas de navegación](https://github.com/javiulacia/facturamas/blob/v3.2.0/frontend/src/pages/RecordNavigation.test.tsx) usan respuestas simuladas para comprobar que una edición mantiene el filtro del listado, que cancelar protege los borradores y que una lectura fallida impide sobrescribir una ficha. Para probar la interfaz a mano, busca una ficha, ábrela y cambia de pestaña antes de guardarla. Vuelve al borrador y confirma que mantiene lo escrito. Reduce el ancho de la ventana para comprobar la presentación en tarjetas.
 
-Antes de [publicar una versión](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones), ejecuta `bash scripts/check.sh --audit` con `govulncheck` en el PATH y conexión a internet. Esta opción añade el análisis de Go y las auditorías completas de npm de ambos proyectos. El [script de verificación](https://github.com/javiulacia/facturamas/blob/v3.1.0/scripts/check.sh) contiene la secuencia exacta de comprobaciones.
+Antes de [publicar una versión](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones), ejecuta `bash scripts/check.sh --audit` con `govulncheck` en el PATH y conexión a internet. Esta opción añade el análisis de Go y las auditorías completas de npm de ambos proyectos. El [script de verificación](https://github.com/javiulacia/facturamas/blob/v3.2.0/scripts/check.sh) contiene la secuencia exacta de comprobaciones.
 
 ## Pruebas del modelo local
 
@@ -98,9 +98,11 @@ Desde la raíz, ejecuta `bash scripts/check.sh` con `FACTURAMAS_TEST_MONGOD` apu
 
 El [plan y el seguimiento por versión](https://github.com/javiulacia/facturamas/blob/main/PLAN_CONTABILIDAD.md) distinguen los controles probados del trabajo de validación profesional pendiente.
 
-## Comprobar el chat de la 3.1.0
+## Comprobar el chat de la 3.2.0
 
-Prueba «hola» y comprueba que se recibe una bienvenida sin solicitar informes. Escribe «Quiero hacer una factura» y responde «Taller Norte», «soporte», «8 horas», «65» y «mejor 6 horas». Debe quedar una propuesta con seis horas a la misma tarifa, pendiente de revisión. Comprueba que **Limpiar conversación** retira el contexto y que cancelar una solicitud recupera el texto. Las pruebas de [interacción del chat](https://github.com/javiulacia/facturamas/blob/v3.1.0/frontend/src/assistant/Chat.test.tsx) automatizan esta secuencia con datos ficticios.
+Consulta el [plan y las mediciones del asistente](https://github.com/javiulacia/facturamas/blob/v3.2.0/PLAN_ASISTENTE.md). El banco de conversaciones ficticias se valida con `node scripts/assistant-eval.mjs --check`. La medida de la ruta elegida por Swift debe complementarse con pruebas en Electron y comprobaciones de los cálculos.
+
+Prueba «hola» y comprueba que se recibe una bienvenida sin solicitar informes. Escribe «Quiero hacer una factura» y responde «Taller Norte», «soporte», «8 horas», «65» y «mejor 6 horas». Debe quedar una propuesta con seis horas a la misma tarifa, pendiente de revisión. Comprueba que **Limpiar conversación** retira el contexto y que cancelar una solicitud recupera el texto. Las pruebas de [interacción del chat](https://github.com/javiulacia/facturamas/blob/v3.2.0/frontend/src/assistant/Chat.test.tsx) automatizan esta secuencia con datos ficticios.
 
 Las pruebas de interfaz cubren el contexto por perfil, las consultas contables, la recuperación de tarifas y las previsiones de recurrencia. En macOS, comprueba también el flujo de dos líneas con el modelo del sistema. La prueba intercepta el tráfico de la ventana aislada y comprueba que la revisión del borrador no escriba datos.
 

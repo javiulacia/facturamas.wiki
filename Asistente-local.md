@@ -25,7 +25,9 @@ También puedes describir el trabajo de una vez con «Prepara un presupuesto par
 
 Prueba «¿Cómo descargo las facturas de un cliente?» y continúa con «¿Y si son varias?». Para trabajar con tus cifras, pregunta «¿Cuánto he facturado este mes?» y concreta el periodo o el estado en otro mensaje. Revisa los filtros que aparecen junto a la respuesta.
 
-La pestaña muestra hasta 20 intercambios en memoria. Al cambiar de modo o de perfil, cerrar la pestaña o pulsar **Limpiar conversación**, se descarta ese historial. Para la ayuda, el modelo local puede recibir hasta cuatro intercambios recientes de conversación general, dentro del límite de 4.000 caracteres junto con la pregunta. La aplicación no incorpora las filas de informes ni las fichas del perfil a ese contexto.
+El modelo de Apple genera los saludos y la ayuda. Las frases de una respuesta pueden aparecer progresivamente. Si una pregunta se interpreta mal, vuelve a editarla o utiliza el modo de la operación. Revisa cualquier propuesta antes de confirmarla.
+
+Cada conversación tiene su propia sesión local. La pestaña muestra hasta 20 intercambios en memoria. Al cambiar de modo o de perfil, cerrar la pestaña o pulsar **Limpiar conversación**, se descarta ese historial. Bloquear el Mac interrumpe la generación. Al volver, el asistente puede recuperar hasta cuatro intercambios recientes de conversación general. La aplicación mantiene las filas de informes y las fichas del perfil fuera del historial del modelo.
 
 ## Repetir una factura en varios pasos
 
