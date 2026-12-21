@@ -1,6 +1,6 @@
 [**Facturamas · Inicio**](https://github.com/javiulacia/facturamas/wiki/Home)
 
-[Novedades de la 3.3.0](https://github.com/javiulacia/facturamas/releases/tag/v3.3.0)
+[Novedades de la 3.4.0](https://github.com/javiulacia/facturamas/releases/tag/v3.4.0)
 
 **Empezar**
 
