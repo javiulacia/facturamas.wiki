@@ -9,6 +9,12 @@ Para compilar la integración con Apple Intelligence necesitas el SDK de macOS 2
 
 Un precio cerrado se propone como **Servicio**. Para facturar por horas indica la cantidad y la tarifa por hora. Si hay varias tarifas, añade las otras líneas en el formulario. Ante un importe con IVA incluido, el asistente pide que indiques la base. El modelo puede equivocarse. La frase permanece en memoria durante la revisión. El asistente local funciona sin claves de API ni servicios de IA externos.
 
+## Chat del asistente
+
+Abre **Asistente → Chat**. Escribe una petición y pulsa **Enviar** o **⌘ Intro**. Puedes pasar de «Prepara un presupuesto para Taller Norte por 850 € de diseño» a «¿Cuánto he facturado este mes?» en la misma pestaña. También puedes indicar «Prepara una factura de mantenimiento por 500 € para Taller Norte cada día 1».
+
+El chat identifica la tarea en este Mac y muestra una propuesta con los datos que haya entendido. Pulsa **Revisar** para abrir el formulario. Si la interpretación es incorrecta, reformula la petición o elige uno de los modos específicos. El chat no envía, guarda, cobra ni borra documentos. **Cancelar** detiene la solicitud. **Limpiar conversación** retira las respuestas de esa pestaña.
+
 ## Consultas de facturación
 
 En **Asistente → Consultar facturas** puedes preguntar «¿Cuánto facturé sin IVA a Taller Norte en octubre de 2025?» y continuar con «¿Y en noviembre?» o «¿Y solo las pendientes?». La pestaña conserva los filtros anteriores que no cambies en la continuación. Una pregunta independiente como «¿Cuánto me deben?» inicia otra consulta. Comprueba los filtros y el tipo de importe encima de cada resultado.
