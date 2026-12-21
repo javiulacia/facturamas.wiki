@@ -29,6 +29,8 @@ En Finder, pulsa **⇧⌘G**, escribe `~/Library/Application Support/Facturamas/
 | `mongo-data/` | Base de datos local de los perfiles. |
 | `pdfs/` y `logos/` | Documentos generados e imágenes locales. |
 | `backup-schedules.json` | Preferencias de copias automáticas de este Mac. |
+| `Documentos/Gastos/Perfil-<id>/` | Carpeta local inicial para los justificantes que adjuntas al guardar gastos. |
+| `expense-documents-<id>.json` | Preferencias de destino del perfil en este Mac y autorización de carpeta si procede. |
 | `security.bin` | Ajustes y estado del bloqueo cifrados mediante el Llavero del Mac. Para el PIN o la contraseña se guarda un verificador derivado con scrypt. Se excluye de las copias JSON. |
 | `lock-minutes` | Intervalo de versiones anteriores que se conserva al actualizar. |
 | `upgrade-backups/` | Hasta cinco copias previas de la base de datos, PDF y logotipos al cambiar de versión. |
@@ -38,6 +40,8 @@ Evita modificar los archivos internos, especialmente mientras la aplicación est
 ## Qué protege el bloqueo
 
 El bloqueo controla el acceso desde la aplicación. La autenticación de la sesión no cifra por sí sola la base de datos ni los archivos exportados. Los perfiles de facturación comparten la misma sesión de macOS. Una persona que desbloquee la aplicación puede cambiar de perfil. Protege también tu cuenta del Mac y el acceso a los PDF, ZIP y JSON que descargues.
+
+Las copias de justificantes en disco local o iCloud Drive se pueden abrir desde Finder aunque Facturamas esté bloqueada. Elige una ubicación privada y comprueba con quién la compartes.
 
 Puedes facturar sin conexión con la aplicación empaquetada. Algunas funciones utilizan la red, entre ellas la consulta de versiones disponibles, la descarga de un logotipo remoto y la sincronización de iCloud Drive cuando la configuras.
 

@@ -129,7 +129,7 @@ En **Gastos**, pulsa **Digitalizar con IA** o arrastra un único PDF, PNG o JPEG
 
 Comprueba el proveedor, el NIF, el número, la fecha, la moneda, la base, el IVA, el total y la categoría propuesta. Si faltan campos, complétalos antes de pulsar **Guardar**. También puedes cancelar la lectura o introducir el gasto manualmente.
 
-La digitalización conserva solo los campos que confirmas. Guarda el justificante original aparte. Los PDF existentes de copias restauradas siguen disponibles.
+El archivo seleccionado se conserva en el borrador. Puedes cambiarlo o quitarlo antes de guardar. Al confirmar el gasto con el adjunto, Facturamas guarda el original en la base de datos y escribe una [copia en la carpeta del perfil](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas#consultar-justificantes).
 
 ## Conciliación, análisis y programaciones
 

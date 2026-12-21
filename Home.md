@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 3.9.1](https://github.com/javiulacia/facturamas/releases/tag/v3.9.1)** · Apple Silicon · macOS 14 o posterior
+**[Versión 3.9.2](https://github.com/javiulacia/facturamas/releases/tag/v3.9.2)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,11 +8,11 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 3.9.1
+## Novedades de la 3.9.2
 
-En **Configuración → Seguridad**, elige Touch ID o la autenticación de macOS, un PIN o una contraseña de Facturamas. Decide cuándo quieres que la aplicación pida identificación al abrirla, tras un periodo sin usarla o al volver del reposo.
+Puedes adjuntar un PDF, PNG o JPEG al crear o editar un gasto. Al guardarlo, el original queda en Facturamas y se copia en una carpeta del perfil. También funciona al digitalizar un justificante con Apple Intelligence.
 
-Los ajustes se comparten entre todos los perfiles de tu cuenta de macOS en este Mac. Consulta [cómo configurar el bloqueo y recuperar el acceso](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos).
+En **Configuración → Gestión de datos → Justificantes de gastos**, elige disco local o iCloud Drive. Consulta [cómo cambiar la carpeta y reintentar una copia pendiente](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas#consultar-justificantes).
 
 ## ¿Qué quieres hacer?
 

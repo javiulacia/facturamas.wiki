@@ -30,13 +30,33 @@ Facturamas compara los clientes por identificador fiscal cuando está disponible
 | **Gastos → Nuevo gasto** | Proveedor, fecha, total y moneda | NIF, número de factura, categoría, base imponible e importe de IVA |
 | **Banco → Nuevo movimiento** | Concepto, fecha, total y moneda | Cuenta y referencia |
 
-Escribe la moneda con tres letras, por ejemplo `EUR`. Introduce el total directamente y pulsa **Guardar**. Desde **Detalle** puedes corregir un registro o eliminarlo con confirmación. Al eliminar un gasto se borra también su posible adjunto.
+Escribe la moneda con tres letras, por ejemplo `EUR`. Introduce el total directamente y pulsa **Guardar**. Desde **Detalle** puedes corregir un registro o eliminarlo con confirmación. Al eliminar un gasto, su adjunto se elimina de la base de datos. Las copias en Finder se conservan.
 
 Combina el buscador con **Mes** para acotar la lista. **Total** en Gastos y **Neto** en Banco incluyen todos los resultados filtrados, separados por moneda, aunque estén repartidos en varias páginas.
 
 ### Consultar justificantes
 
-Si una [copia restaurada](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye el justificante, usa **PDF** en la fila del gasto o en **Detalle**. En un Mac compatible, [Digitalizar con IA](https://github.com/javiulacia/facturamas/wiki/Asistente-local) rellena el formulario desde un justificante sin almacenar el archivo original. En **Banco**, los registros que conservan información adicional permiten consultar **Datos originales del banco**.
+En **Gastos → Nuevo gasto** pulsa **Adjuntar justificante** o arrastra un PDF, PNG o JPEG de hasta 6 MiB al formulario. En un Mac compatible también puedes [digitalizarlo con IA](https://github.com/javiulacia/facturamas/wiki/Asistente-local#digitalizar-gastos). Comprueba los campos y el archivo antes de pulsar **Guardar**. Cancelar el borrador descarta la selección.
+
+Cada gasto admite un justificante. En la lista o en **Detalle**, pulsa **PDF**, **PNG** o **JPEG** para descargarlo desde Facturamas. Cambiar solo el importe o la fecha conserva el adjunto. **Sustituir justificante** permite cambiarlo al editar un gasto. Las restricciones de edición de gastos vinculados a la contabilidad se mantienen.
+
+### Elegir dónde se guarda la copia
+
+1. Comprueba el perfil y abre **Configuración → Gestión de datos → Justificantes de gastos**.
+2. Elige **Disco local** o **iCloud Drive**. La aplicación propone una carpeta y añade una subcarpeta independiente para cada perfil.
+3. Pulsa **Cambiar carpeta…** para elegir otra ubicación. Para volver a la inicial, pulsa **Usar carpeta predeterminada**. Guarda el cambio con **Guardar ubicación**.
+4. Abre **Mostrar en Finder** para ver el destino efectivo.
+
+| Destino | Carpeta predeterminada |
+| --- | --- |
+| Disco local, opción inicial | `~/Library/Application Support/Facturamas/Documentos/Gastos/Perfil-<id>` |
+| iCloud Drive | `iCloud Drive/Facturamas/Gastos/Perfil-<id>` |
+
+En la edición de la tienda, macOS pide autorizar la carpeta de iCloud Drive mediante el selector. El identificador del perfil separa las copias aunque dos empresas tengan el mismo nombre. Cada archivo incluye una referencia al gasto y al contenido para distinguir justificantes con nombres iguales.
+
+**Copia pendiente** indica que el gasto y su original están en la base de datos, pero falta completar la copia en la carpeta. Comprueba los permisos, la disponibilidad del disco o iCloud y el espacio libre. En **Gastos** pulsa **Reintentar copia**. Evita crear otro gasto. La sincronización entre dispositivos depende de iCloud Drive.
+
+Cambiar de carpeta afecta a los adjuntos nuevos y a los reintentos. Los documentos anteriores se quedan donde estaban. Si una versión antigua solo conservó los campos de un gasto, puedes adjuntar el original en **Detalle** si todavía lo tienes. En **Banco**, los registros que conservan información adicional permiten consultar **Datos originales del banco**.
 
 ## Calendario fiscal
 

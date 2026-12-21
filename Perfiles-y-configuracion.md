@@ -2,6 +2,8 @@ Crea un perfil por cada persona o sociedad que emita facturas. Puedes gestionar,
 
 En [Configuración → Seguridad](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos) se gestiona el acceso de todos los perfiles de tu cuenta en este Mac. Cambiar de emisor o restaurar una copia JSON mantiene esos ajustes.
 
+En **Configuración → Gestión de datos**, el [destino de los justificantes](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas#consultar-justificantes) se elige por perfil y por Mac. Es independiente del destino de las copias JSON programadas.
+
 ## Dar de alta un perfil
 
 1. Si la aplicación aún no tiene perfiles, verás **Crea tu primer perfil**. Si ya tienes uno, pulsa su nombre en la esquina inferior izquierda, o su icono si la barra está plegada, y elige **Nuevo perfil**.

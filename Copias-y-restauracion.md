@@ -1,5 +1,7 @@
 Para trasladar tu trabajo a otro Mac, descarga un JSON por cada perfil. Cada copia incluye los datos fiscales, clientes, contactos, facturas, presupuestos, facturas programadas, gastos, movimientos bancarios y contadores del perfil, además de los PDF, adjuntos y logotipo locales disponibles.
 
+El JSON v5 incluye los originales de los justificantes guardados en la base de datos. Para recuperar imágenes de gastos usa la versión 3.9.2 o posterior. Las rutas y autorizaciones de Finder son propias de cada Mac. Restaurar el JSON permite descargar los adjuntos desde **Gastos** y conserva las carpetas existentes sin copiar en bloque los ficheros restaurados.
+
 ## Descargar una copia manual
 
 1. Comprueba el perfil activo y guarda los cambios pendientes.
