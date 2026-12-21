@@ -36,6 +36,16 @@ En **Chat** y **Consultar facturas**, pulsa un ejemplo para cargarlo en el cuadr
 
 Estas consultas no envían fichas al modelo. Al cambiar de tarea termina el contexto de la consulta anterior. Para actualizar los resultados, repite la petición.
 
+## Consultas contables en el chat
+
+Activa primero la contabilidad del perfil desde **Configuración**. En **Asistente → Chat** puedes pedir lo siguiente.
+
+- **«Explícame el IVA de este trimestre»** desglosa las cuotas de ventas contabilizadas, el IVA autorrepercutido y el deducible. La diferencia se muestra si los datos lo permiten. Contrástala con el cierre del trimestre. El importe a ingresar puede variar por compensaciones y otros ajustes.
+- **«¿Qué resultado contable tuve en 2025?»** muestra ingresos, gastos y resultado del Diario. Sin periodo explícito, se toma el trimestre actual para el IVA y el resultado.
+- **«Gastos sin contabilizar»** y **«Movimientos sin conciliar»** muestran el recuento y hasta ocho ejemplos. Sin fechas se consultan los pendientes desde el inicio de los libros. Puedes acotar a un mes, trimestre o año.
+
+Estas consultas utilizan los libros del perfil completo. Se avisa si faltan operaciones por revisar o si el periodo empezó antes que los libros. Para ver solo el IVA de las facturas de un cliente, usa **Consultar facturas**. El asistente no contabiliza, liquida, concilia ni presenta declaraciones.
+
 ## Consultas de facturación
 
 En **Asistente → Consultar facturas** puedes preguntar «¿Cuánto facturé sin IVA a Taller Norte en octubre de 2025?» y continuar con «¿Y en noviembre?» o «¿Y solo las pendientes?». La pestaña conserva los filtros anteriores que no cambies en la continuación. Una pregunta independiente como «¿Cuánto me deben?» inicia otra consulta. Comprueba los filtros y el tipo de importe encima de cada resultado.

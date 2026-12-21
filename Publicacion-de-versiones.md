@@ -17,9 +17,9 @@ plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"
 plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist"
 ```
 
-El identificador debe seguir siendo `com.deepcom.facturamas`. Si cambias el motor de datos, revisa también la versión, la huella SHA-256, los avisos de licencia y la compatibilidad mínima en los [scripts de empaquetado](https://github.com/javiulacia/facturamas/tree/v2.8.0/desktop/scripts).
+El identificador debe seguir siendo `com.deepcom.facturamas`. Si cambias el motor de datos, revisa también la versión, la huella SHA-256, los avisos de licencia y la compatibilidad mínima en los [scripts de empaquetado](https://github.com/javiulacia/facturamas/tree/v2.9.0/desktop/scripts).
 
-La firma local ad hoc permite verificar la integridad del paquete local. Para una distribución externa de la aplicación compilada, consulta el [procedimiento independiente de Developer ID y notarización](https://github.com/javiulacia/facturamas/blob/v2.8.0/desktop/README.md#firma-y-notarización). Guarda certificados y credenciales fuera del repositorio.
+La firma local ad hoc permite verificar la integridad del paquete local. Para una distribución externa de la aplicación compilada, consulta el [procedimiento independiente de Developer ID y notarización](https://github.com/javiulacia/facturamas/blob/v2.9.0/desktop/README.md#firma-y-notarización). Guarda certificados y credenciales fuera del repositorio.
 
 ## Revisar el commit y etiquetar
 
