@@ -1,5 +1,7 @@
 Crea un perfil por cada persona o sociedad que emita facturas. Puedes gestionar, por ejemplo, tu actividad como autónomo y la de una empresa en el mismo Mac, cada una con su propia serie, documentos y agenda.
 
+En [Configuración → Seguridad](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos) se gestiona el acceso de todos los perfiles de tu cuenta en este Mac. Cambiar de emisor o restaurar una copia JSON mantiene esos ajustes.
+
 ## Dar de alta un perfil
 
 1. Si la aplicación aún no tiene perfiles, verás **Crea tu primer perfil**. Si ya tienes uno, pulsa su nombre en la esquina inferior izquierda, o su icono si la barra está plegada, y elige **Nuevo perfil**.

@@ -1,4 +1,4 @@
-La versión de referencia de esta wiki es [Facturamas 3.9.0](https://github.com/javiulacia/facturamas/releases/tag/v3.9.0). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+La versión de referencia de esta wiki es [Facturamas 3.9.1](https://github.com/javiulacia/facturamas/releases/tag/v3.9.1). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
 
 ## Cómo leer el historial
 
@@ -10,6 +10,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 | Versión | Cambio principal | Código |
 | --- | --- | --- |
+| 3.9.1 | Ajustes de inicio y bloqueo por inactividad, reposo y pantalla bloqueada. Desbloqueo con macOS, PIN o contraseña. | [v3.9.1](https://github.com/javiulacia/facturamas/tree/v3.9.1) |
 | 3.9.0 | Consulta ocho informes del perfil en el chat o en el panel Análisis. Puedes cambiar de periodo, retomar el borrador y revisar el origen de las cifras. | [v3.9.0](https://github.com/javiulacia/facturamas/tree/v3.9.0) |
 | 3.8.0 | Consulta conceptos ya facturados por fecha y cliente. Apple Intelligence puede proponer sinónimos en el Mac y Facturamas localiza las líneas originales. | [v3.8.0](https://github.com/javiulacia/facturamas/tree/v3.8.0) |
 | 3.7.0 | Guarda alias, conceptos, tarifas, plazos y una despedida para los recordatorios. Cada perfil controla sus preferencias en este Mac. | [v3.7.0](https://github.com/javiulacia/facturamas/tree/v3.7.0) |

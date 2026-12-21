@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 3.9.0](https://github.com/javiulacia/facturamas/releases/tag/v3.9.0)** · Apple Silicon · macOS 14 o posterior
+**[Versión 3.9.1](https://github.com/javiulacia/facturamas/releases/tag/v3.9.1)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,13 +8,11 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 3.9.0
+## Novedades de la 3.9.1
 
-Consulta ocho informes del perfil en el chat o en el panel Análisis. Puedes cambiar de periodo, retomar el borrador y revisar el origen de las cifras.
+En **Configuración → Seguridad**, elige Touch ID o la autenticación de macOS, un PIN o una contraseña de Facturamas. Decide cuándo quieres que la aplicación pida identificación al abrirla, tras un periodo sin usarla o al volver del reposo.
 
-Pulsa **Análisis** o pregunta «¿Cuál es mi rentabilidad operativa en 2025?», «¿Cuánto cobraré en los próximos 30 días?» o «Explícame el último asiento». También puedes revisar concentración de clientes, gastos por proveedor, anomalías y posibles duplicados, riesgo de impago y comparativa anual. Al consultar otro año o plazo se releen los datos del perfil. Las cifras se calculan localmente.
-
-[Usar el asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local)
+Los ajustes se comparten entre todos los perfiles de tu cuenta de macOS en este Mac. Consulta [cómo configurar el bloqueo y recuperar el acceso](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos).
 
 ## ¿Qué quieres hacer?
 

@@ -1,4 +1,4 @@
-¿Vas a facturar por primera vez o ya tienes una copia? Tras [instalar Facturamas](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion), abre la aplicación desde **Aplicaciones** y autoriza el acceso en el diálogo de macOS.
+¿Vas a facturar por primera vez o ya tienes una copia? Tras [instalar Facturamas](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion), abre la aplicación desde **Aplicaciones** y autoriza el acceso en el diálogo de macOS la primera vez. Después puedes [personalizar el bloqueo](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos).
 
 ## Elegir el punto de partida
 

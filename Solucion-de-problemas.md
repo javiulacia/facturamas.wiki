@@ -10,6 +10,8 @@ Empieza por comprobar la versión, el perfil activo y la operación que estabas 
 | El instalador pide cerrar la aplicación | Guarda y sal con **⌘Q**. Cerrar la última ventana puede mantener el proceso en el Dock. |
 | El intercambio de aplicaciones falla | Comprueba que tienes permisos de escritura en Aplicaciones y que el proyecto y la instalación están en el mismo volumen. Conserva la versión anterior hasta verificar la nueva. |
 | macOS muestra una advertencia de seguridad | Revisa la procedencia y la firma de la aplicación. Para una compilación local consulta las [indicaciones de Apple](https://support.apple.com/es-es/102445). |
+| He olvidado mi PIN o mi contraseña | En la pantalla de bloqueo elige el acceso con macOS y cambia la credencial en [Configuración → Seguridad](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos). |
+| Desactivé el bloqueo al inicio y me pide identificación | Comprueba si saliste con la aplicación bloqueada o forzaste el cierre. El inicio directo solo se permite después de salir normalmente con la sesión desbloqueada. |
 | Aparece un aviso sobre **Safe Storage** | Pertenece al Llavero de macOS. Puede aparecer aparte del diálogo de [desbloqueo de Facturamas](https://github.com/javiulacia/facturamas/wiki/Seguridad-y-datos). |
 
 ### Los servicios locales no arrancan

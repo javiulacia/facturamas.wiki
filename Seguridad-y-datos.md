@@ -1,10 +1,20 @@
 Pulsa **⌃⌘L** antes de alejarte del Mac para ocultar el espacio de trabajo sin cerrar tus pestañas. Si vas a salir de la aplicación o a actualizarla, guarda antes los borradores.
 
-## Desbloquear y ajustar el tiempo de espera
+## Personalizar la seguridad
 
-Al abrir Facturamas, macOS solicita autorización antes de iniciar la base de datos y el servicio local. Usa Touch ID si está disponible o el método que ofrezca macOS en el diálogo del sistema. Si cancelas, la aplicación queda bloqueada. Para volver a intentarlo, pulsa **Desbloquear con Touch ID** o **Desbloquear con macOS**.
+Abre **Configuración → Seguridad** en la aplicación de macOS. El bloqueo se aplica a todos los perfiles de tu cuenta en ese Mac. Puedes consultar el método actual antes de pulsar **Bloquear ahora**.
 
-En la barra de menús, abre **Facturamas → Bloquear tras inactividad**. Puedes elegir 1, 5, 15 o 30 minutos. El valor inicial es de cinco minutos sin interactuar con Facturamas. El bloqueo también se activa cuando el Mac entra en reposo o bloqueas la sesión.
+1. En **Cuándo bloquear**, decide si quieres identificarte al iniciar Facturamas. Si lo desactivas, sal normalmente con la aplicación desbloqueada para que el próximo inicio sea directo. Si sales con la aplicación bloqueada o fuerzas el cierre, tendrás que desbloquearla al volver.
+2. Activa o desactiva **Bloquear por inactividad**. Puedes elegir 1, 5, 10, 15, 30 o 60 minutos. El valor inicial es de cinco minutos. Al actualizar se mantiene el intervalo anterior. El menú **Facturamas → Bloquear tras inactividad** cambia el mismo ajuste.
+3. Decide si quieres bloquear al suspender el Mac o bloquear la pantalla. Aunque desactives esta opción, el tiempo de inactividad sigue contando si lo activaste. Cambiar de usuario en macOS siempre bloquea Facturamas.
+4. En **Cómo desbloquear**, elige la autenticación de macOS con Touch ID si está disponible, un PIN de 6 a 12 dígitos o una contraseña de Facturamas de 10 a 128 caracteres. Introduce dos veces la nueva credencial. Se usará el mismo método al iniciar y al volver a una sesión bloqueada.
+5. Pulsa **Guardar seguridad** y confirma el cambio en el diálogo de macOS. Si cancelas, los ajustes anteriores siguen vigentes. Comprueba el resultado con **⌃⌘L**.
+
+## Recuperar el acceso
+
+Si olvidas tu PIN o contraseña de Facturamas, usa la opción de macOS en la pantalla de bloqueo. Una vez dentro, abre **Seguridad** y selecciona **Cambiar PIN** o **Cambiar contraseña**. El desbloqueo con macOS conserva tu credencial anterior hasta que la reemplaces.
+
+Tras tres intentos erróneos comienza una espera de cinco segundos. Con cada nuevo error la espera se duplica hasta cinco minutos. Reiniciar la aplicación mantiene el plazo. La recuperación con macOS sigue disponible durante la espera.
 
 Al bloquearse, se cierran las vistas previas de PDF, se ocultan las pestañas y se detienen los servicios locales. Los borradores permanecen en memoria mientras se conserva la ventana. Cerrar la ventana o salir con **⌘Q** puede descartar cambios pendientes.
 
@@ -19,7 +29,8 @@ En Finder, pulsa **⇧⌘G**, escribe `~/Library/Application Support/Facturamas/
 | `mongo-data/` | Base de datos local de los perfiles. |
 | `pdfs/` y `logos/` | Documentos generados e imágenes locales. |
 | `backup-schedules.json` | Preferencias de copias automáticas de este Mac. |
-| `lock-minutes` | Tiempo de bloqueo elegido. |
+| `security.bin` | Ajustes y estado del bloqueo cifrados mediante el Llavero del Mac. Para el PIN o la contraseña se guarda un verificador derivado con scrypt. Se excluye de las copias JSON. |
+| `lock-minutes` | Intervalo de versiones anteriores que se conserva al actualizar. |
 | `upgrade-backups/` | Hasta cinco copias previas de la base de datos, PDF y logotipos al cambiar de versión. |
 
 Evita modificar los archivos internos, especialmente mientras la aplicación esté abierta. Para trasladar datos a otro Mac, utiliza las [copias por perfil](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion).
