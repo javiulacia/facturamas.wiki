@@ -17,11 +17,9 @@ Busca por cualquiera de los datos de la tabla. Por ejemplo, en **Clientes** pued
 
 Pulsa el nombre o el lápiz **Editar**, corrige los datos y pulsa **Guardar cambios**. Los documentos existentes conservan los datos que tenían al crearlos. Revísalos por separado.
 
-### Compartir fichas entre perfiles
+### Agenda de cada perfil
 
-En **Configuración → Gestión de datos**, pulsa **Sincronizar clientes y contactos** y confirma. La acción afecta a **todos los perfiles** y requiere al menos dos. Añade las fichas que faltan y conserva las existentes. No mantiene una sincronización continua.
-
-Facturamas compara los clientes por identificador fiscal cuando está disponible. En los contactos compara correo, nombre, empresa y teléfono. Si una persona aparece dos veces, revisa si tiene teléfonos o correos distintos antes de volver a sincronizar.
+Cada emisor mantiene sus propios clientes y contactos. La actualización conserva las fichas que se hubieran copiado entre perfiles. Para [eliminar toda una categoría del perfil](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion#eliminar-datos-del-perfil), comprueba primero el emisor y descarga una copia.
 
 ## Registrar gastos y movimientos
 

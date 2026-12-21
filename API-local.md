@@ -1,4 +1,4 @@
-Para probar la API de Facturamas 3.9.2 utiliza un [entorno de desarrollo aislado](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) con datos ficticios. El servidor de desarrollo escucha por defecto en `http://127.0.0.1:3000`.
+Para probar la API de Facturamas 3.9.3 utiliza un [entorno de desarrollo aislado](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) con datos ficticios. El servidor de desarrollo escucha por defecto en `http://127.0.0.1:3000`.
 
 ## Comprobar la conexión
 
@@ -61,24 +61,23 @@ Los listados financieros devuelven un objeto con `rows` y `attached`. El segundo
 | Confirmar la escritura en la carpeta del perfil | `POST /expenses/:id/copied` con `sha256` del fichero verificado |
 | Consultar un logotipo | `GET /assets/logos/:filename` |
 | Leer o actualizar la configuración del perfil | `GET /settings`, `PUT /settings` |
-| Sincronizar la agenda entre perfiles | `POST /settings/sync-profiles` |
 
 Al crear o actualizar un gasto se admite `attachment` con `filename` y `data` en Base64, hasta 6 MiB de datos binarios. Omitirlo al editar conserva el original. La lista de gastos devuelve `attached`, `attachmentTypes` y `pendingCopies` sin los binarios. El escritorio comprueba el identificador de instancia, el perfil, el tipo, la longitud y el SHA-256 antes de confirmar la copia. Si se sustituyó el adjunto, una confirmación obsoleta devuelve 409.
 
-En perfiles sin contabilidad, para cambiar solo el estado de una factura, `PUT /invoices/:id` admite `{"status":"paid"}` o `{"status":"issued"}`. La [descarga ZIP](https://github.com/javiulacia/facturamas/blob/v3.9.2/backend/internal/handlers/invoice_zip.go) recibe `ids`, `clientName` y `taxId`. Se comprueba que los identificadores sean distintos y correspondan al mismo perfil y cliente antes de entregar el archivo.
+En perfiles sin contabilidad, para cambiar solo el estado de una factura, `PUT /invoices/:id` admite `{"status":"paid"}` o `{"status":"issued"}`. La [descarga ZIP](https://github.com/javiulacia/facturamas/blob/v3.9.3/backend/internal/handlers/invoice_zip.go) recibe `ids`, `clientName` y `taxId`. Se comprueba que los identificadores sean distintos y correspondan al mismo perfil y cliente antes de entregar el archivo.
 
 ## Edición de fichas y próxima emisión
 
 Los formularios de **Clientes**, **Contactos** y **Programaciones** consultan `GET /clients/:id`, `GET /contacts/:id` y `GET /invoice-schedules/:id`, respectivamente. Envía el identificador de perfil en cada petición. Si la ficha no se puede leer, comprueba el identificador y el perfil seleccionado antes de volver a intentarlo.
 
-Usa `POST /invoice-schedules/generate-due` para procesar las pendientes del perfil. Las consultas GET son de lectura. Para cargar una sola programación, la ruta con `/:id` lee únicamente esa ficha. Al actualizarla por `PUT`, envía la ficha completa y omite `nextRunDate` si el usuario no ha cambiado la fecha. El [servicio de programaciones](https://github.com/javiulacia/facturamas/blob/v3.9.2/backend/internal/services/invoice_schedule.go) conserva así la fecha actual del servidor, que puede haber avanzado desde que se abrió el formulario.
+Usa `POST /invoice-schedules/generate-due` para procesar las pendientes del perfil. Las consultas GET son de lectura. Para cargar una sola programación, la ruta con `/:id` lee únicamente esa ficha. Al actualizarla por `PUT`, envía la ficha completa y omite `nextRunDate` si el usuario no ha cambiado la fecha. El [servicio de programaciones](https://github.com/javiulacia/facturamas/blob/v3.9.3/backend/internal/services/invoice_schedule.go) conserva así la fecha actual del servidor, que puede haber avanzado desde que se abrió el formulario.
 
 ## Copias y operaciones de sustitución
 
 - `GET /settings/backup?scope=profile` exporta un perfil. Verifica que la cabecera de respuesta `X-Facturamas-Profile-Id` coincida con el perfil solicitado.
 - **Omitir `scope` exporta todos los perfiles**, incluso si se ha enviado la cabecera de perfil.
 - `POST /settings/import-backup?scope=profile&profileId=…` comprueba que el alcance y el identificador coincidan con el JSON. Las copias generales antiguas pueden sustituir el conjunto completo de datos.
-- Con contabilidad activa se bloquea el reinicio de facturas. Los controles de reinicio `POST /settings/reset-invoices`, `POST /settings/reset-clients` y `POST /settings/reset-contacts` eliminan datos del perfil seleccionado. Requieren `X-Profile-Id`. Para validar una restauración, trabaja sobre una base temporal.
+- Con contabilidad activa se bloquea el reinicio de facturas. Los controles de reinicio `POST /settings/reset-invoices`, `POST /settings/reset-clients` y `POST /settings/reset-contacts` eliminan datos del perfil seleccionado. Requieren `X-Profile-Id`. La interfaz pide confirmación escrita antes de enviar la petición con el perfil mostrado. Para validar una restauración, trabaja sobre una base temporal.
 
 ## Diagnóstico
 
@@ -90,7 +89,7 @@ Usa `POST /invoice-schedules/generate-due` para procesar las pendientes del perf
 | `404` | El documento o el adjunto no existe en el perfil consultado. |
 | `413` | El tamaño declarado supera los 4 MiB por petición ordinaria o los 512 MiB de una importación, incluidos los adjuntos codificados. |
 
-Consulta el [registro de rutas](https://github.com/javiulacia/facturamas/blob/v3.9.2/backend/cmd/main.go), las [rutas financieras](https://github.com/javiulacia/facturamas/blob/v3.9.2/backend/internal/handlers/finance.go) y los [límites de petición](https://github.com/javiulacia/facturamas/blob/v3.9.2/backend/internal/middleware/session.go) para confirmar los contratos de esta versión.
+Consulta el [registro de rutas](https://github.com/javiulacia/facturamas/blob/v3.9.3/backend/cmd/main.go), las [rutas financieras](https://github.com/javiulacia/facturamas/blob/v3.9.3/backend/internal/handlers/finance.go) y los [límites de petición](https://github.com/javiulacia/facturamas/blob/v3.9.3/backend/internal/middleware/session.go) para confirmar los contratos de esta versión.
 
 ## Informes de facturas
 

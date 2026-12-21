@@ -37,11 +37,23 @@ Pulsa **⌘,** y elige la segunda pestaña, **Configuración contable**. Los acc
 
 Si existen asientos, inmovilizado o cierres, quedan bloqueados el inicio, el régimen, el primer mes del ejercicio y el plan contable. Consulta la [guía de contabilidad](https://github.com/javiulacia/facturamas/wiki/Contabilidad) antes de activar los libros.
 
-## Cambiar de perfil y compartir la agenda
+## Cambiar de perfil
 
 Guarda los borradores antes de cambiar de perfil. El cambio cierra las pestañas actuales. En el menú inferior izquierdo, localiza el emisor por su nombre y su identificador fiscal. La marca de selección indica el perfil activo.
 
-**Configuración → Gestión de datos → Sincronizar clientes y contactos** añade las fichas que faltan en **todos** los perfiles y conserva las existentes. Es una acción puntual. Si necesitas mantener agendas separadas, evita esta opción. Las acciones de eliminación de esa pantalla son irreversibles y afectan al perfil seleccionado.
+Las agendas de los perfiles son independientes. Las fichas que se habían copiado a otros perfiles en versiones anteriores permanecen en ellos.
+
+## Eliminar datos del perfil
+
+En **Configuración → Gestión de datos**, localiza **Eliminar datos** debajo de **Justificantes de gastos**. Comprueba el nombre del perfil y usa el acceso a [Copias de seguridad](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) para descargar su JSON antes de continuar.
+
+| Acción | Consecuencia |
+| --- | --- |
+| Eliminar facturas | Elimina las facturas del perfil y reinicia su numeración. La contabilidad activa impide el reinicio. |
+| Eliminar clientes | Elimina las fichas de clientes del perfil. Las facturas se conservan. |
+| Eliminar contactos | Elimina los contactos del perfil. Los clientes se conservan. |
+
+La primera pulsación abre un diálogo con el nombre del perfil y la acción elegida. Para continuar, escribe exactamente `ELIMINAR` y pulsa el botón final de esa categoría. La operación es irreversible. Si pulsas **Cancelar** o **Escape**, cambias de perfil o bloqueas Facturamas antes de confirmar, la operación se cancela.
 
 ## Apple Intelligence
 
