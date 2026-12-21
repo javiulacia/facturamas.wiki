@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 2.4.0](https://github.com/javiulacia/facturamas/releases/tag/v2.4.0)** · Apple Silicon · macOS 14 o posterior
+**[Versión 2.5.0](https://github.com/javiulacia/facturamas/releases/tag/v2.5.0)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,11 +8,13 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 2.4.0
+## Novedades de la 2.5.0
 
-- El [Resumen trimestral](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo#resumen-trimestral) separa las divisas y permite consultar la facturación, el IVA y los cobros vencidos o próximos.
-- **Configuración contable** aparece junto a **Perfil y facturación** en [Configuración](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion#configuración-contable).
-- Haz clic derecho en una pestaña para **Cerrar a la derecha** o **Cerrar todas**. Si vas a descartar borradores, puedes cancelar el cierre.
+El asistente interpreta precios cerrados, horas fraccionarias y preguntas de seguimiento por cliente y periodo.
+
+Prueba «¿Cuánto facturé sin IVA a Taller Norte en octubre de 2025?» y continúa con «¿Y en noviembre?». La respuesta indica el criterio aplicado. El informe local separa base, IVA, retenciones y total final por moneda.
+
+[Usar el asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local)
 
 ## ¿Qué quieres hacer?
 
