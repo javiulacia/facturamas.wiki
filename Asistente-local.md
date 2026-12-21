@@ -63,7 +63,15 @@ En **Chat** y **Consultar facturas**, pulsa un ejemplo para cargarlo en el cuadr
 | ¿Qué presupuestos tengo abiertos? | Borradores, enviados y aceptados sin convertir. Para ver solo los enviados, pide «Presupuestos pendientes de respuesta». |
 | Próximas programaciones | Siguiente fecha de cada programación activa, incluidas las atrasadas. La consulta no ejecuta la emisión. |
 
-Estas consultas no envían fichas al modelo. Al cambiar de tarea termina el contexto de la consulta anterior. Para actualizar los resultados, repite la petición.
+Cuando coincidan varios clientes, pulsa **Elegir cliente** en la fila que corresponda. Si no se puede distinguir el NIF, precisa la búsqueda. Estas consultas no envían fichas al modelo. Al cambiar de tarea termina el contexto de la consulta anterior. Para actualizar los resultados, repite la petición.
+
+## Explorar el trimestre
+
+1. En **Asistente → Chat**, pregunta «¿Cómo vamos este trimestre?» o indica uno concreto, por ejemplo «¿Cómo vamos el primer trimestre de 2026?». Comprueba las fechas y la moneda. El asistente lee los datos registrados sin emitir facturas programadas.
+2. Continúa con «¿Y el IVA?». Después de un resumen se consultan los libros. Tras una búsqueda de ventas de un cliente, se mantiene el cliente y se muestra el IVA de sus facturas. Comprueba siempre la fuente y el estado de los libros.
+3. Escribe «Compáralo con el anterior». Para el primer trimestre de 2026, la referencia es el cuarto trimestre de 2025. Se muestran los dos periodos y la variación de los importes disponibles. Con referencia cero o negativa se omite el porcentaje.
+
+También puedes comparar ventas tras una consulta de un mes, trimestre o año. Se mantienen los filtros y se separan las monedas. Los saldos pendientes de cobro y de pago son saldos actuales de todos los periodos. Revisa los pagos parciales en **Cobros y pagos**.
 
 ## Consultas contables en el chat
 

@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 3.2.0](https://github.com/javiulacia/facturamas/releases/tag/v3.2.0)** · Apple Silicon · macOS 14 o posterior
+**[Versión 3.3.0](https://github.com/javiulacia/facturamas/releases/tag/v3.3.0)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,11 +8,11 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 3.2.0
+## Novedades de la 3.3.0
 
-El chat usa una sesión del modelo local por conversación y responde progresivamente a saludos, dudas y peticiones de ayuda.
+El chat permite explorar el resumen de un trimestre, consultar el IVA de los libros y comparar los resultados con otro periodo.
 
-Prueba «Buenas, acabo de empezar» y pregunta «¿Cómo descargo las facturas de un cliente?». Puedes continuar con «¿Y si son varias?». La conversación conserva el contexto de la pestaña y permite detener la respuesta, recuperar el mensaje o empezar de nuevo.
+Pregunta «¿Cómo vamos este trimestre?», continúa con «¿Y el IVA?» y después «Compáralo con el anterior». Si empiezas por la facturación de un cliente, «¿Y el IVA?» mantiene el filtro de esas ventas. Las comparaciones separan monedas y señalan periodos incompletos.
 
 [Usar el asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local)
 
