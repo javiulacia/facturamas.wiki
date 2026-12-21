@@ -1,4 +1,4 @@
-Para instalar **Facturamas 3.6.0** desde GitHub, compila el código en un Mac con Apple Silicon y macOS 14 o posterior. Si ya tienes la aplicación y quieres conservar el trabajo de otro Mac, sigue también [Trasladar perfiles a otro Mac](https://github.com/javiulacia/facturamas/wiki/Cambiar-de-Mac).
+Para instalar **Facturamas 3.7.0** desde GitHub, compila el código en un Mac con Apple Silicon y macOS 14 o posterior. Si ya tienes la aplicación y quieres conservar el trabajo de otro Mac, sigue también [Trasladar perfiles a otro Mac](https://github.com/javiulacia/facturamas/wiki/Cambiar-de-Mac).
 
 ## Qué necesitas
 
@@ -28,13 +28,13 @@ El primer comando debe mostrar `arm64`. La versión de escritorio actual se desa
 
 ## Instalar la versión publicada
 
-Las descargas **Source code** de [GitHub Releases](https://github.com/javiulacia/facturamas/releases/tag/v3.6.0) contienen las fuentes. Elige uno de estos dos puntos de partida.
+Las descargas **Source code** de [GitHub Releases](https://github.com/javiulacia/facturamas/releases/tag/v3.7.0) contienen las fuentes. Elige uno de estos dos puntos de partida.
 
 - **Con Git**, abre Terminal en la carpeta donde quieras conservar el proyecto y ejecuta los comandos de abajo.
 - **Con el ZIP de código fuente**, descomprímelo y abre en Terminal la carpeta que contiene `backend`, `desktop` y `frontend`. Pasa directamente al paso de instalación de dependencias.
 
 ```bash
-git clone --branch v3.6.0 https://github.com/javiulacia/facturamas.git
+git clone --branch v3.7.0 https://github.com/javiulacia/facturamas.git
 cd facturamas
 ```
 
@@ -54,7 +54,7 @@ codesign --verify --deep --strict --verbose=1 "$app"
 plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"
 ```
 
-Espera una verificación correcta y la versión `3.6.0`. Si aparece un error, consulta [Solución de problemas](https://github.com/javiulacia/facturamas/wiki/Solucion-de-problemas).
+Espera una verificación correcta y la versión `3.7.0`. Si aparece un error, consulta [Solución de problemas](https://github.com/javiulacia/facturamas/wiki/Solucion-de-problemas).
 
 ### Instalar en Aplicaciones
 
