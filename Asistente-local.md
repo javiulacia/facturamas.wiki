@@ -15,6 +15,14 @@ Abre **Asistente → Chat**. Escribe una petición y pulsa **Enviar** o **⌘ In
 
 El chat identifica la tarea en este Mac y muestra una propuesta con los datos que haya entendido. Pulsa **Revisar** para abrir el formulario. Si la interpretación es incorrecta, reformula la petición o elige uno de los modos específicos. El chat no envía, guarda, cobra ni borra documentos. **Cancelar** detiene la solicitud. **Limpiar conversación** retira las respuestas de esa pestaña.
 
+## Reutilizar tarifas y conceptos
+
+En **Chat**, pide «Prepara una factura de ocho horas de soporte para Taller Norte a mi tarifa habitual». Si falta el cliente, el concepto o el precio de una factura o presupuesto, pulsa **Consultar historial** en la propuesta. Cuando falte el nombre, indica un NIF, un nombre o al menos tres letras. Si hay homónimos, concreta el NIF.
+
+Verás hasta tres sugerencias con su factura de origen y fecha. Se usan facturas emitidas o cobradas del mismo perfil, cliente y moneda. Se distinguen las tarifas por hora y los servicios de una unidad. Pulsa **Revisar con…** para completar solo los campos que falten. Comprueba el NIF y el precio actual antes de guardar. Las horas, los impuestos y los plazos no se heredan.
+
+**Olvidar sugerencias** descarta la consulta. La memoria se calcula al solicitarla, sin crear otra base de datos ni enviar las facturas al modelo. Las facturas originales se conservan.
+
 ## Consultar datos del perfil
 
 En **Chat** y **Consultar facturas**, pulsa un ejemplo para cargarlo en el cuadro de texto. Puedes editarlo antes de enviarlo. Las consultas de la tabla leen datos del perfil activo y muestran hasta 20 coincidencias. Pulsa una fila para abrir la ficha o el documento.
