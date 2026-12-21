@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 3.9.3](https://github.com/javiulacia/facturamas/releases/tag/v3.9.3)** · Apple Silicon · macOS 14 o posterior
+**[Versión 3.9.4](https://github.com/javiulacia/facturamas/releases/tag/v3.9.4)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,11 +8,9 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 3.9.3
+## Novedades de la 3.9.4
 
-**Configuración → Gestión de datos** reúne la carpeta de justificantes y las acciones para [eliminar datos del perfil](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion#eliminar-datos-del-perfil). Antes de borrar facturas, clientes o contactos en bloque, comprueba el perfil y las consecuencias, escribe `ELIMINAR` y confirma la categoría.
-
-Se ha retirado la sincronización de agenda entre perfiles. Las fichas existentes se mantienen.
+En **Configuración → Perfil y facturación** encontrarás el IBAN en **Pago** y el logotipo en **Identidad**. Puedes [elegir un archivo o usar una URL](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion#logotipo-del-perfil). Al guardar, la imagen queda disponible en el Mac para ese emisor, incluso sin conexión.
 
 ## ¿Qué quieres hacer?
 

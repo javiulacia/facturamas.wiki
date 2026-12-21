@@ -2,7 +2,7 @@ Elige el entorno según el cambio que vas a probar. Para modificar un formulario
 
 ## Preparar el entorno
 
-Trabaja desde la raíz de un clon del proyecto. La versión 3.9.3 utiliza macOS 14 o posterior en Apple Silicon, las herramientas de línea de comandos de Xcode, Node.js 24 o posterior con npm y Go 1.26 o posterior.
+Trabaja desde la raíz de un clon del proyecto. La versión 3.9.4 utiliza macOS 14 o posterior en Apple Silicon, las herramientas de línea de comandos de Xcode, Node.js 24 o posterior con npm y Go 1.26 o posterior.
 
 ```bash
 npm ci --prefix frontend
@@ -39,7 +39,7 @@ VITE_API_URL=http://127.0.0.1:3000/api npm run dev --prefix frontend
 
 Abre la dirección indicada por Vite. Si eliges otro puerto, incluye el origen correspondiente en `CORS_ALLOWED_ORIGINS` al arrancar Go.
 
-Como alternativa, `./start.sh` levanta los tres servicios con Docker Compose y sus propios volúmenes. Si ya hay contenedores antiguos, revisa antes la [migración de logotipos](https://github.com/javiulacia/facturamas/blob/v3.9.3/README.md#migración-de-docker).
+Como alternativa, `./start.sh` levanta los tres servicios con Docker Compose y sus propios volúmenes. Si ya hay contenedores antiguos, revisa antes la [migración de logotipos](https://github.com/javiulacia/facturamas/blob/v3.9.4/README.md#migración-de-docker).
 
 ## Probar el escritorio
 
@@ -58,7 +58,7 @@ export FACTURAMAS_TEST_MONGOD="$PWD/desktop/out/Facturamas-darwin-arm64/Facturam
 test -x "$FACTURAMAS_TEST_MONGOD" && bash scripts/check.sh
 ```
 
-La variable debe apuntar al **ejecutable**. Las [pruebas de integración](https://github.com/javiulacia/facturamas/blob/v3.9.3/backend/internal/services/profile_backup_mongo_test.go) arrancan una instancia temporal en un puerto libre y crean sus propios datos.
+La variable debe apuntar al **ejecutable**. Las [pruebas de integración](https://github.com/javiulacia/facturamas/blob/v3.9.4/backend/internal/services/profile_backup_mongo_test.go) arrancan una instancia temporal en un puerto libre y crean sus propios datos.
 
 Para aislar un fallo, ejecuta desde la raíz el comando más específico.
 
@@ -67,15 +67,17 @@ Para aislar un fallo, ejecuta desde la raíz el comando más específico.
 | Alta de perfiles en la interfaz | `npm test --prefix frontend -- --run src/App.test.tsx` |
 | Estado de las pestañas y cierre múltiple | `npm test --prefix frontend -- --run src/workspace/tabs.test.ts src/App.test.tsx` |
 | Borradores y accesos a la configuración contable | `npm test --prefix frontend -- --run src/pages/Settings.test.tsx` |
+| Pago, miniatura y selección del logotipo | `npm test --prefix frontend -- --run src/pages/ProfileLogo.test.tsx` |
+| Logotipos en la API, el PDF y la copia del perfil | `go -C backend test ./internal/handlers ./internal/services -run Logo` |
 | Trimestres, saldos, vencimientos y previsión anual | `npm test --prefix frontend -- --run src/pages/DashboardPage.test.tsx src/pages/dashboardMetrics.test.ts src/pages/dashboardForecast.test.ts` |
 | Formularios de agenda y programaciones | `npm test --prefix frontend -- --run src/pages/RecordNavigation.test.tsx` |
 | Primera alta en la API | `go -C backend test ./internal/handlers -run TestFirstProfileWithoutProfileHeader -v` |
 | Integridad de facturas con MongoDB temporal | `go -C backend test -race -count=1 ./internal/services -run TestInvoiceIntegrityMongo -v` |
 | Sesión, servidor local y copias | `npm run test:mac --prefix desktop` |
 
-Las [pruebas de navegación](https://github.com/javiulacia/facturamas/blob/v3.9.3/frontend/src/pages/RecordNavigation.test.tsx) usan respuestas simuladas para comprobar que una edición mantiene el filtro del listado, que cancelar protege los borradores y que una lectura fallida impide sobrescribir una ficha. Para probar la interfaz a mano, busca una ficha, ábrela y cambia de pestaña antes de guardarla. Vuelve al borrador y confirma que mantiene lo escrito. Reduce el ancho de la ventana para comprobar la presentación en tarjetas.
+Las [pruebas de navegación](https://github.com/javiulacia/facturamas/blob/v3.9.4/frontend/src/pages/RecordNavigation.test.tsx) usan respuestas simuladas para comprobar que una edición mantiene el filtro del listado, que cancelar protege los borradores y que una lectura fallida impide sobrescribir una ficha. Para probar la interfaz a mano, busca una ficha, ábrela y cambia de pestaña antes de guardarla. Vuelve al borrador y confirma que mantiene lo escrito. Reduce el ancho de la ventana para comprobar la presentación en tarjetas.
 
-Antes de [publicar una versión](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones), ejecuta `bash scripts/check.sh --audit` con `govulncheck` en el PATH y conexión a internet. Esta opción añade el análisis de Go y las auditorías completas de npm de ambos proyectos. El [script de verificación](https://github.com/javiulacia/facturamas/blob/v3.9.3/scripts/check.sh) contiene la secuencia exacta de comprobaciones.
+Antes de [publicar una versión](https://github.com/javiulacia/facturamas/wiki/Publicacion-de-versiones), ejecuta `bash scripts/check.sh --audit` con `govulncheck` en el PATH y conexión a internet. Esta opción añade el análisis de Go y las auditorías completas de npm de ambos proyectos. El [script de verificación](https://github.com/javiulacia/facturamas/blob/v3.9.4/scripts/check.sh) contiene la secuencia exacta de comprobaciones.
 
 ## Pruebas del modelo local
 
@@ -100,9 +102,9 @@ El [plan y el seguimiento por versión](https://github.com/javiulacia/facturamas
 
 ## Comprobar el chat de la 3.9.0
 
-Consulta el [plan y las mediciones del asistente](https://github.com/javiulacia/facturamas/blob/v3.9.3/PLAN_ASISTENTE.md). El banco de conversaciones ficticias se valida con `node scripts/assistant-eval.mjs --check`. La medida de la ruta elegida por Swift debe complementarse con pruebas en Electron y comprobaciones de los cálculos.
+Consulta el [plan y las mediciones del asistente](https://github.com/javiulacia/facturamas/blob/v3.9.4/PLAN_ASISTENTE.md). El banco de conversaciones ficticias se valida con `node scripts/assistant-eval.mjs --check`. La medida de la ruta elegida por Swift debe complementarse con pruebas en Electron y comprobaciones de los cálculos.
 
-Prueba «hola» y comprueba que se recibe una bienvenida sin solicitar informes. Escribe «Quiero hacer una factura» y responde «Taller Norte», «soporte», «8 horas», «65» y «mejor 6 horas». Debe quedar una propuesta con seis horas a la misma tarifa, pendiente de revisión. Comprueba que **Limpiar conversación** retira el contexto y que cancelar una solicitud recupera el texto. Las pruebas de [interacción del chat](https://github.com/javiulacia/facturamas/blob/v3.9.3/frontend/src/assistant/Chat.test.tsx) automatizan esta secuencia con datos ficticios.
+Prueba «hola» y comprueba que se recibe una bienvenida sin solicitar informes. Escribe «Quiero hacer una factura» y responde «Taller Norte», «soporte», «8 horas», «65» y «mejor 6 horas». Debe quedar una propuesta con seis horas a la misma tarifa, pendiente de revisión. Comprueba que **Limpiar conversación** retira el contexto y que cancelar una solicitud recupera el texto. Las pruebas de [interacción del chat](https://github.com/javiulacia/facturamas/blob/v3.9.4/frontend/src/assistant/Chat.test.tsx) automatizan esta secuencia con datos ficticios.
 
 Las pruebas de interfaz cubren el contexto por perfil, las consultas contables, la recuperación de tarifas y las previsiones de recurrencia. En macOS, comprueba también el flujo de dos líneas con el modelo del sistema. La prueba intercepta el tráfico de la ventana aislada y comprueba que la revisión del borrador no escriba datos.
 
@@ -115,11 +117,11 @@ FACTURAMAS_TEST_MODEL=1 FACTURAMAS_TEST_ASSISTANT="$PWD/desktop/bin/facturamas-a
 
 ### Comprobación de la 3.9.0
 
-Usa dos clientes ficticios que compartan una parte de su nombre. Pide un presupuesto a ese nombre corto. Pide al asistente buscar y completar la razón social. Precisa la empresa con otra palabra del nombre y pregunta qué quedaba por hacer. Debe conservar el importe y el tipo de documento sin copiar al modelo el NIF de la ficha. Comprueba los escenarios de lectura fallida y búsqueda sin resultados en [ContextChat.test.tsx](https://github.com/javiulacia/facturamas/blob/v3.9.3/frontend/src/assistant/ContextChat.test.tsx).
+Usa dos clientes ficticios que compartan una parte de su nombre. Pide un presupuesto a ese nombre corto. Pide al asistente buscar y completar la razón social. Precisa la empresa con otra palabra del nombre y pregunta qué quedaba por hacer. Debe conservar el importe y el tipo de documento sin copiar al modelo el NIF de la ficha. Comprueba los escenarios de lectura fallida y búsqueda sin resultados en [ContextChat.test.tsx](https://github.com/javiulacia/facturamas/blob/v3.9.4/frontend/src/assistant/ContextChat.test.tsx).
 
 ### Resultados anteriores del asistente 3.4.0
 
-El modelo escogió la operación esperada en 69 de 75 peticiones iniciales de documentos y 54 de 63 seguimientos. Las pruebas separadas de interfaz verifican la base de 390 €, la validez de 30 días y el cambio de cliente con confirmación. Consulta el [desglose por versión](https://github.com/javiulacia/facturamas/blob/v3.9.3/PLAN_ASISTENTE.md#mediciones-de-las-entregas) para interpretar los datos y las limitaciones. Para corregir una línea, especifica su número y revisa la vista previa.
+El modelo escogió la operación esperada en 69 de 75 peticiones iniciales de documentos y 54 de 63 seguimientos. Las pruebas separadas de interfaz verifican la base de 390 €, la validez de 30 días y el cambio de cliente con confirmación. Consulta el [desglose por versión](https://github.com/javiulacia/facturamas/blob/v3.9.4/PLAN_ASISTENTE.md#mediciones-de-las-entregas) para interpretar los datos y las limitaciones. Para corregir una línea, especifica su número y revisa la vista previa.
 
 ### Memoria por perfil
 
@@ -127,13 +129,13 @@ Elige una ficha de prueba y registra un alias. Comprueba que otra empresa del mi
 
 ### Informes de 3.9.0
 
-Verifica el cambio de periodo, los abonos, las reversiones y un cobro parcial con [recorridos de conversación](https://github.com/javiulacia/facturamas/blob/v3.9.3/frontend/src/assistant/TaskJourneys.test.tsx) e [informes](https://github.com/javiulacia/facturamas/blob/v3.9.3/frontend/src/assistant/FinanceInsights.test.tsx). Las pruebas de interfaz simulan el modelo. Las [sesiones nativas](https://github.com/javiulacia/facturamas/blob/v3.9.3/tests/assistant-session-native.test.mjs) prueban por separado Apple Intelligence con datos ficticios.
+Verifica el cambio de periodo, los abonos, las reversiones y un cobro parcial con [recorridos de conversación](https://github.com/javiulacia/facturamas/blob/v3.9.4/frontend/src/assistant/TaskJourneys.test.tsx) e [informes](https://github.com/javiulacia/facturamas/blob/v3.9.4/frontend/src/assistant/FinanceInsights.test.tsx). Las pruebas de interfaz simulan el modelo. Las [sesiones nativas](https://github.com/javiulacia/facturamas/blob/v3.9.4/tests/assistant-session-native.test.mjs) prueban por separado Apple Intelligence con datos ficticios.
 
-En las conversaciones reservadas de 3.9.0 coincidieron 33 de 38 clasificaciones nativas. La sesión aislada no recibe los filtros y borradores que mantiene la interfaz. Consulta el [método y las diferencias](https://github.com/javiulacia/facturamas/blob/v3.9.3/PLAN_ASISTENTE.md#evaluación-de-390) y las comprobaciones en Electron antes de interpretar el resultado.
+En las conversaciones reservadas de 3.9.0 coincidieron 33 de 38 clasificaciones nativas. La sesión aislada no recibe los filtros y borradores que mantiene la interfaz. Consulta el [método y las diferencias](https://github.com/javiulacia/facturamas/blob/v3.9.4/PLAN_ASISTENTE.md#evaluación-de-390) y las comprobaciones en Electron antes de interpretar el resultado.
 
 ## Probar la seguridad de la 3.9.1
 
-Ejecuta `npm run test:mac --prefix desktop` tras instalar las dependencias de escritorio y de interfaz. Las [pruebas de seguridad](https://github.com/javiulacia/facturamas/blob/v3.9.3/tests/mac-security.test.mjs) comprueban la autorización de los cambios, la espera por intentos fallidos y el inicio tras cerrar. Ejecuta `npm run test:mac:window --prefix desktop` para probar el puente y la pantalla con Electron, una carpeta de usuario temporal y autenticación simulada.
+Ejecuta `npm run test:mac --prefix desktop` tras instalar las dependencias de escritorio y de interfaz. Las [pruebas de seguridad](https://github.com/javiulacia/facturamas/blob/v3.9.4/tests/mac-security.test.mjs) comprueban la autorización de los cambios, la espera por intentos fallidos y el inicio tras cerrar. Ejecuta `npm run test:mac:window --prefix desktop` para probar el puente y la pantalla con Electron, una carpeta de usuario temporal y autenticación simulada.
 
 En un Mac de prueba, comprueba el desbloqueo real con macOS y cancela el guardado de un cambio para verificar que se conserva la configuración anterior. Con un PIN de prueba, desactiva la solicitud al inicio y comprueba la diferencia entre salir normalmente con la sesión abierta y salir tras pulsar **⌃⌘L**.
 
@@ -143,4 +145,14 @@ Ejecuta `node --test tests/documents.test.mjs` para comprobar los destinos, el a
 
 ## Comprobar la eliminación de datos en la 3.9.3
 
-Las [pruebas de Gestión de datos](https://github.com/javiulacia/facturamas/blob/v3.9.3/frontend/src/pages/DataActions.test.tsx) interceptan las peticiones para comprobar la confirmación escrita, la cancelación, el cambio de perfil y el envío único. Las pruebas de Go con MongoDB temporal comparan la copia completa del segundo perfil antes y después de cada operación sobre el primero. Usa únicamente perfiles ficticios en un entorno de prueba.
+Las [pruebas de Gestión de datos](https://github.com/javiulacia/facturamas/blob/v3.9.4/frontend/src/pages/DataActions.test.tsx) interceptan las peticiones para comprobar la confirmación escrita, la cancelación, el cambio de perfil y el envío único. Las pruebas de Go con MongoDB temporal comparan la copia completa del segundo perfil antes y después de cada operación sobre el primero. Usa únicamente perfiles ficticios en un entorno de prueba.
+
+## Probar el logotipo en la 3.9.4
+
+Usa dos perfiles ficticios, una base temporal y carpetas de desarrollo independientes para los PDF y los logotipos. Consulta el [contrato de la API](https://github.com/javiulacia/facturamas/wiki/API-local#logotipo-del-perfil).
+
+1. En **Perfil y facturación**, elige una imagen en **Identidad**. Revisa la miniatura y pulsa **Descartar cambios**. Comprueba que se recupera el formulario sin enviar un `PUT`.
+2. Guarda un PNG en el primer perfil. Mueve el archivo original y vuelve a abrir la configuración. Verifica que la miniatura sigue disponible. Modifica solo el IBAN en **Pago**, guarda y comprueba que `logoUrl` conserva la referencia local.
+3. Emite una factura de prueba y revisa el logotipo en el PDF. Exporta una copia de ese perfil y compara los bytes del logotipo en `assets` con los del archivo seleccionado. El segundo emisor debe mantener su configuración anterior.
+4. Prueba con un JPEG, un GIF y una URL pública directa de prueba. Verifica que la descarga se inicia al guardar. Intenta sustituir la imagen guardada por un archivo truncado o de más de 5 MiB y comprueba que se conserva la imagen anterior.
+5. Pulsa **Quitar logotipo** y guarda. Comprueba que la siguiente factura de prueba sale sin imagen y que el PDF anterior sigue mostrando la que tenía al emitirse.

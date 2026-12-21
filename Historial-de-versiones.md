@@ -1,4 +1,4 @@
-La versión de referencia de esta wiki es [Facturamas 3.9.3](https://github.com/javiulacia/facturamas/releases/tag/v3.9.3). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
+La versión de referencia de esta wiki es [Facturamas 3.9.4](https://github.com/javiulacia/facturamas/releases/tag/v3.9.4). El desarrollo actual se dedica exclusivamente a macOS en Apple Silicon. Para compilarla, sigue [Instalación y actualización](https://github.com/javiulacia/facturamas/wiki/Instalacion-y-actualizacion).
 
 ## Cómo leer el historial
 
@@ -10,6 +10,7 @@ Las doce versiones entre 1.1.0 y 1.6.1 se documentaron a partir de las compilaci
 
 | Versión | Cambio principal | Código |
 | --- | --- | --- |
+| 3.9.4 | Bloques separados de Pago e Identidad. Cada perfil puede usar un logotipo de un archivo del Mac o de una URL pública. | [v3.9.4](https://github.com/javiulacia/facturamas/tree/v3.9.4) |
 | 3.9.3 | Confirmación escrita para los borrados en bloque, acceso directo a copias y retirada de la sincronización de agenda. | [v3.9.3](https://github.com/javiulacia/facturamas/tree/v3.9.3) |
 | 3.9.2 | Adjuntos de gastos en PDF, PNG y JPEG. Copia adicional por perfil en disco local o iCloud Drive con carpeta configurable. | [v3.9.2](https://github.com/javiulacia/facturamas/tree/v3.9.2) |
 | 3.9.1 | Ajustes de inicio y bloqueo por inactividad, reposo y pantalla bloqueada. Desbloqueo con macOS, PIN o contraseña. | [v3.9.1](https://github.com/javiulacia/facturamas/tree/v3.9.1) |

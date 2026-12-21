@@ -21,11 +21,21 @@ Pulsa **⌘,** para abrir **Configuración**. En **Perfil y facturación**, comp
 | Datos fiscales y contacto | Identidad, domicilio, correo y teléfono opcional. |
 | Facturación | Serie y moneda. Puedes elegir EUR, USD o GBP. |
 | Impuestos | Al crear un perfil, el programa propone un IVA del 21 % y, para autónomos, una retención del 15 %. Son valores iniciales de la aplicación. En sociedades guarda la retención predeterminada a cero. Revisa los valores para tu actividad. |
-| Pago e identidad | IBAN y URL del logotipo, ambos opcionales. |
-
-Para añadir un logotipo, indica la URL pública directa de una imagen PNG, JPEG o GIF de hasta 5 MiB, 16 megapíxeles y 8192 píxeles por lado. Al guardar, Facturamas descarga la imagen y la conserva localmente.
+| Pago | IBAN opcional de la cuenta que aparecerá en las facturas. |
+| Identidad | [Logotipo del perfil](#logotipo-del-perfil) desde un archivo o una URL. Es opcional. |
 
 Pulsa **Guardar configuración** y espera el mensaje **Configuración guardada**. Las preferencias de [copias de seguridad](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) se guardan por separado.
+
+## Logotipo del perfil
+
+Abre **Configuración → Perfil y facturación → Identidad**. Usa una imagen PNG, JPEG o GIF de hasta **5 MiB** y **16 megapíxeles**, con un máximo de **8192 píxeles por lado**.
+
+- **Desde el Mac**. Pulsa **Elegir archivo**, selecciona la imagen y comprueba la miniatura antes de guardar. Para sustituirla, pulsa **Cambiar archivo**.
+- **Desde una URL**. Pega el enlace público directo a la imagen en **URL del logotipo**. Verás **Desde URL** hasta que pulses **Guardar configuración**. Facturamas descarga la imagen al guardar y después muestra la miniatura.
+
+Al elegir un archivo o pegar una URL sustituyes la selección anterior del formulario. Pulsa **Guardar configuración** para aplicar el cambio. La aplicación conserva una copia local para ese emisor. Puedes mover el archivo original y seguir facturando sin conexión. La [copia de seguridad del perfil](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye el logotipo local disponible.
+
+Para dejar de usar la imagen en las nuevas facturas, pulsa **Quitar logotipo** y guarda. Si cambias de opinión antes de guardar, **Descartar cambios** recupera los últimos valores guardados de todo el formulario, incluido el IBAN. Cambiar solo el IBAN conserva el logotipo.
 
 ## Configuración contable
 

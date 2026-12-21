@@ -33,6 +33,8 @@ El segundo comando solo consulta los puertos. Si la aplicación está abierta y 
 
 **No veo las columnas para ordenar.** Al estrechar la ventana, las filas se convierten en tarjetas. Amplía la ventana o pliega la barra lateral con **⌘B** para dejar más espacio a la tabla.
 
+**No veo el logotipo.** Al pegar una URL, la miniatura aparece después de guardar. Comprueba que el enlace abre directamente la imagen sin iniciar sesión. Si el sitio exige acceso, elige un archivo del Mac en [Identidad](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion#logotipo-del-perfil). Si la imagen de internet ha cambiado, vuelve a pegar el enlace y guarda para actualizar la copia local.
+
 **No sé si se guardó una factura.** Tras un corte o una espera larga, comprueba el perfil y busca el documento antes de volver a emitirlo. Si existe y falla la vista previa, vuelve a solicitar el PDF desde el detalle de la factura. **Duplicar** genera una factura distinta con otro número.
 
 **No aparece Descargar todas.** En **Facturas**, busca por nombre del cliente. Si hay varias coincidencias, elige el cliente, revisa el identificador fiscal y comprueba la cantidad de PDF. Busca por separado a cada cliente.
