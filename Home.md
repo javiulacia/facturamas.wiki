@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 3.4.1](https://github.com/javiulacia/facturamas/releases/tag/v3.4.1)** · Apple Silicon · macOS 14 o posterior
+**[Versión 3.4.2](https://github.com/javiulacia/facturamas/releases/tag/v3.4.2)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,11 +8,11 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 3.4.1
+## Novedades de la 3.4.2
 
-Las búsquedas de clientes conservan el documento en curso. Puedes precisar un nombre, elegir una ficha y seguir preparando el presupuesto sin repetir el importe.
+El asistente distingue el saldo pendiente del total, conserva los borradores heredados fuera de las ventas y permite reutilizar conceptos con su factura de origen.
 
-El asistente recibe en cada turno el contexto de la tarea y un historial breve de la pestaña. Puede distinguir entre buscar una ficha y usarla en la propuesta. Cuando pides completar el nombre y la coincidencia es inequívoca, el borrador utiliza la razón social y el NIF de la ficha. Si hay varias, elige la correcta. Puedes deshacer el cambio antes de abrir el formulario.
+En un recordatorio de cobro o en la revisión bancaria, comprueba el importe restante. Con contabilidad activa se contrasta con el diario y se descuentan los pagos parciales. Si el saldo no se puede verificar, se omite la propuesta. Sin libros se utiliza el total de la factura pendiente.
 
 [Usar el asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local)
 

@@ -78,6 +78,8 @@ En **Chat**, pide «Prepara una factura de ocho horas de soporte para Taller Nor
 
 Verás hasta tres sugerencias con su factura de origen y fecha. Se usan facturas emitidas o cobradas del mismo perfil, cliente y moneda. Se distinguen las tarifas por hora y los servicios de una unidad. Pulsa **Revisar con…** para completar solo los campos que falten. Comprueba el NIF y el precio actual antes de guardar. Las horas, los impuestos y los plazos no se heredan.
 
+**Desde 3.4.2** · Si ya elegiste la ficha, la búsqueda usa su NIF aunque el cliente haya cambiado de nombre. Las opciones se ordenan por número de facturas distintas y, en caso de empate, por fecha. Una tarifa frecuente puede estar desactualizada. Comprueba el último documento de cada opción. Con la ficha elegida, **Usar en el chat** permite seguir editando y **Deshacer último cambio** restaura el borrador anterior.
+
 **Olvidar sugerencias** descarta la consulta. La memoria se calcula al solicitarla, sin crear otra base de datos ni enviar las facturas al modelo. Las facturas originales se conservan.
 
 ## Consultar datos del perfil
@@ -152,3 +154,11 @@ Los accesos solo abren una vista. Desbloquea Facturamas y comprueba el perfil an
 
 - Al editar una línea con texto, pulsa **Mejorar descripción**. Lee la propuesta y pulsa **Aplicar cambio** o **Descartar**. El asistente rechaza cambios en las cifras detectadas.
 - En la vista de una factura pendiente con importe positivo, pulsa **Redactar recordatorio de cobro**. El modelo prepara una frase de cortesía. Facturamas incorpora los datos de la factura al borrador. Revisa el resultado y pulsa **Copiar borrador**. El envío queda en tus manos.
+
+### Saldos verificados y contexto por perfil (3.4.2)
+
+En un recordatorio de cobro o en la revisión bancaria, comprueba el importe restante. Con contabilidad activa se contrasta con el diario y se descuentan los pagos parciales. Si el saldo no se puede verificar, se omite la propuesta. Sin libros se utiliza el total de la factura pendiente.
+
+Si modificas datos en otra pestaña, vuelve a consultar las tarjetas marcadas como desactualizadas. Se conserva el borrador en curso. Los registros antiguos con estado `draft` se conservan en las copias y se excluyen del listado operativo y de los informes de ventas.
+
+[Arquitectura y límites de la versión 3.4.2](https://github.com/javiulacia/facturamas/blob/v3.4.2/ARQUITECTURA_IA.md)

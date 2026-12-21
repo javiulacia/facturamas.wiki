@@ -1,4 +1,4 @@
-En Facturamas 3.4.1, Electron gestiona la sesión de macOS, React presenta el espacio de trabajo y la API de Go aplica las reglas de facturación. Los tres se ejecutan en el Mac del usuario.
+En Facturamas 3.4.2, Electron gestiona la sesión de macOS, React presenta el espacio de trabajo y la API de Go aplica las reglas de facturación. Los tres se ejecutan en el Mac del usuario.
 
 La sesión y el almacenamiento viven en el Mac. La línea discontinua representa la copia opcional del perfil que macOS puede sincronizar.
 
@@ -19,39 +19,39 @@ flowchart TD
 
 | Componente | Dónde empezar a leer | Responsabilidad |
 | --- | --- | --- |
-| Escritorio | [desktop/main.mjs](https://github.com/javiulacia/facturamas/blob/v3.4.1/desktop/main.mjs) | Gestiona la instancia de la aplicación, la ventana, los menús, los procesos locales y las solicitudes de la sesión. |
-| Puente con macOS | [desktop/preload.cjs](https://github.com/javiulacia/facturamas/blob/v3.4.1/desktop/preload.cjs) | Expone órdenes de teclado y operaciones de copias de iCloud a la interfaz mediante IPC. |
-| Interfaz | [frontend/src/App.tsx](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/App.tsx) | Carga perfiles, muestra el alta inicial y mantiene las pestañas de cada espacio de trabajo. |
-| API | [backend/cmd/main.go](https://github.com/javiulacia/facturamas/blob/v3.4.1/backend/cmd/main.go) | Conecta MongoDB, crea servicios y repositorios y registra las rutas de Gin. |
-| Persistencia | [Configuración del servidor](https://github.com/javiulacia/facturamas/blob/v3.4.1/backend/internal/config/config.go) | Define la conexión a MongoDB y las carpetas para PDF y logotipos. |
+| Escritorio | [desktop/main.mjs](https://github.com/javiulacia/facturamas/blob/v3.4.2/desktop/main.mjs) | Gestiona la instancia de la aplicación, la ventana, los menús, los procesos locales y las solicitudes de la sesión. |
+| Puente con macOS | [desktop/preload.cjs](https://github.com/javiulacia/facturamas/blob/v3.4.2/desktop/preload.cjs) | Expone órdenes de teclado y operaciones de copias de iCloud a la interfaz mediante IPC. |
+| Interfaz | [frontend/src/App.tsx](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/App.tsx) | Carga perfiles, muestra el alta inicial y mantiene las pestañas de cada espacio de trabajo. |
+| API | [backend/cmd/main.go](https://github.com/javiulacia/facturamas/blob/v3.4.2/backend/cmd/main.go) | Conecta MongoDB, crea servicios y repositorios y registra las rutas de Gin. |
+| Persistencia | [Configuración del servidor](https://github.com/javiulacia/facturamas/blob/v3.4.2/backend/internal/config/config.go) | Define la conexión a MongoDB y las carpetas para PDF y logotipos. |
 
 ## Del desbloqueo a la primera vista
 
-1. Electron presenta la [ventana de bloqueo](https://github.com/javiulacia/facturamas/blob/v3.4.1/desktop/mac/window.mjs). macOS resuelve la autenticación. Si el usuario cancela, la aplicación queda bloqueada.
+1. Electron presenta la [ventana de bloqueo](https://github.com/javiulacia/facturamas/blob/v3.4.2/desktop/mac/window.mjs). macOS resuelve la autenticación. Si el usuario cancela, la aplicación queda bloqueada.
 2. Una vez autorizado el acceso, Electron inicia el servidor de archivos de la interfaz. Si detecta un cambio de versión con datos anteriores, prepara una copia antes de abrir MongoDB.
 3. Arranca MongoDB con almacenamiento persistente y luego el servicio Go. Electron comprueba que `/health` responde con el identificador de la instancia que acaba de iniciar.
 4. React consulta `GET /api/profiles`. Una lista vacía abre el alta inicial. Si hay perfiles, se selecciona el guardado cuando sigue disponible y, en su defecto, el predeterminado o el primero de la lista.
-5. Con el espacio de trabajo abierto, el [programador de copias](https://github.com/javiulacia/facturamas/blob/v3.4.1/desktop/mac/backup-scheduler.mjs) comprueba las tareas pendientes de cada perfil.
+5. Con el espacio de trabajo abierto, el [programador de copias](https://github.com/javiulacia/facturamas/blob/v3.4.2/desktop/mac/backup-scheduler.mjs) comprueba las tareas pendientes de cada perfil.
 
 El escritorio usa la dirección local `127.0.0.1`. La interfaz escucha en el puerto `5174`, la API en `3001` y MongoDB en `27027`. La ruta de datos de la cuenta es `~/Library/Application Support/Facturamas/`. Sustituir el paquete de la aplicación conserva esa carpeta.
 
 ## Del listado al formulario
 
-Cada [pestaña](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/workspace/ViewPane.tsx) mantiene su propia ruta. En Clientes, Contactos y Programaciones, [RecordList](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/components/RecordList.tsx) conserva el texto de búsqueda y el criterio de ordenación mientras esté abierto. El alta usa la ruta `/new` de la sección y la edición usa `/:id/edit`.
+Cada [pestaña](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/workspace/ViewPane.tsx) mantiene su propia ruta. En Clientes, Contactos y Programaciones, [RecordList](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/components/RecordList.tsx) conserva el texto de búsqueda y el criterio de ordenación mientras esté abierto. El alta usa la ruta `/new` de la sección y la edición usa `/:id/edit`.
 
-El [formulario de agenda](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/pages/AddressBookForm.tsx) y el [formulario de programación](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/pages/InvoiceScheduleForm.tsx) cargan la ficha por identificador. Si la consulta falla, ofrecen reintentar la lectura. Cuando se vuelve a una pestaña de edición, el formulario conserva el borrador en memoria. Al guardar, la aplicación vuelve al listado y actualiza sus datos. Si el usuario cerró el listado, la pestaña del formulario pasa a mostrarlo.
+El [formulario de agenda](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/pages/AddressBookForm.tsx) y el [formulario de programación](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/pages/InvoiceScheduleForm.tsx) cargan la ficha por identificador. Si la consulta falla, ofrecen reintentar la lectura. Cuando se vuelve a una pestaña de edición, el formulario conserva el borrador en memoria. Al guardar, la aplicación vuelve al listado y actualiza sus datos. Si el usuario cerró el listado, la pestaña del formulario pasa a mostrarlo.
 
 ## Cómo se guarda una factura
 
-El [cliente HTTP de React](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/services/api.ts) envía el identificador del perfil activo en `X-Profile-Id`. Antes de que salga la petición, Electron añade la credencial de la sesión. La [API local](https://github.com/javiulacia/facturamas/wiki/API-local) comprueba la autorización y resuelve el perfil.
+El [cliente HTTP de React](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/services/api.ts) envía el identificador del perfil activo en `X-Profile-Id`. Antes de que salga la petición, Electron añade la credencial de la sesión. La [API local](https://github.com/javiulacia/facturamas/wiki/API-local) comprueba la autorización y resuelve el perfil.
 
-El [servicio de facturas](https://github.com/javiulacia/facturamas/blob/v3.4.1/backend/internal/services/invoice.go) reserva un número para esa combinación de perfil y serie, guarda los datos del emisor y del cliente con la factura y recalcula los importes. El [repositorio](https://github.com/javiulacia/facturamas/blob/v3.4.1/backend/internal/repositories/invoice.go) actualiza el contador de forma atómica en la colección `counters`. Cuando se recuperan documentos antiguos, también tiene en cuenta el número impreso.
+El [servicio de facturas](https://github.com/javiulacia/facturamas/blob/v3.4.2/backend/internal/services/invoice.go) reserva un número para esa combinación de perfil y serie, guarda los datos del emisor y del cliente con la factura y recalcula los importes. El [repositorio](https://github.com/javiulacia/facturamas/blob/v3.4.2/backend/internal/repositories/invoice.go) actualiza el contador de forma atómica en la colección `counters`. Cuando se recuperan documentos antiguos, también tiene en cuenta el número impreso.
 
 - **Si falla la inserción tras la reserva**, puede quedar un hueco en la numeración.
 - **Si falla la generación del PDF tras guardar la factura**, la factura sigue registrada y el servicio vuelve a intentarlo al descargarla. Comprueba el listado antes de volver a emitir.
 - **Si se reintenta una conversión o emisión programada**, una clave estable permite reconocer la factura generada por esa operación.
 
-Las listas que permanecen abiertas en otras pestañas conservan su búsqueda y su desplazamiento. Al volver a una pestaña, la [lógica de actualización](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/workspace/refresh.ts) detecta si hubo escrituras y recarga los datos necesarios.
+Las listas que permanecen abiertas en otras pestañas conservan su búsqueda y su desplazamiento. Al volver a una pestaña, la [lógica de actualización](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/workspace/refresh.ts) detecta si hubo escrituras y recarga los datos necesarios.
 
 ## Qué ocurre al bloquear
 
@@ -83,18 +83,18 @@ La colección `accounting_events` conserva la secuencia y el identificador de so
 
 ## Consultas y operaciones del asistente
 
-En Chat, el puente de Electron asigna un proceso Swift a cada conversación y valida el origen, el perfil y el turno. El modelo mantiene contexto en memoria con una sesión de Foundation Models y propone una operación de una lista cerrada. La interfaz valida los argumentos y muestra la ayuda progresivamente. Al bloquear se cierran los procesos y se invalidan las respuestas pendientes. El componente [Queries](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/assistant/Queries.tsx) conserva hasta 20 intercambios en memoria. Las correcciones del borrador pasan por la validación de campos y moneda antes de abrir el formulario. La interfaz comprueba los filtros y realiza lecturas con el perfil explícito. Los importes se obtienen de los documentos y de las funciones de cálculo de los libros. La memoria de tarifas es una consulta voluntaria al historial y no añade una base de datos.
+En Chat, el puente de Electron asigna un proceso Swift a cada conversación y valida el origen, el perfil y el turno. El modelo mantiene contexto en memoria con una sesión de Foundation Models y propone una operación de una lista cerrada. La interfaz valida los argumentos y muestra la ayuda progresivamente. Al bloquear se cierran los procesos y se invalidan las respuestas pendientes. El componente [Queries](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/assistant/Queries.tsx) conserva hasta 20 intercambios en memoria. Las correcciones del borrador pasan por la validación de campos y moneda antes de abrir el formulario. La interfaz comprueba los filtros y realiza lecturas con el perfil explícito. Los importes se obtienen de los documentos y de las funciones de cálculo de los libros. La memoria de tarifas es una consulta voluntaria al historial y no añade una base de datos.
 
 La repetición de facturas valida emisor, moneda, NIF y totales antes de pasar las líneas al formulario de alta. Las previsiones leen las programaciones sin activar la generación de vencidas. La API sigue asignando la numeración al emitir desde el formulario.
 
 ## Herramientas de lectura financiera
 
-La sesión nativa propone una fuente. La aplicación valida los filtros antes de consultar los datos y conserva el periodo en la pestaña. [Resumen trimestral](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/assistant/quarterTools.ts) y [comparación de ventas](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/assistant/salesCompare.ts) realizan lecturas acotadas al perfil y calculan las variaciones localmente. Al preguntar por el IVA tras una consulta de ventas se preservan los filtros del informe. La comparación de libros sigue el trimestre seleccionado.
+La sesión nativa propone una fuente. La aplicación valida los filtros antes de consultar los datos y conserva el periodo en la pestaña. [Resumen trimestral](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/assistant/quarterTools.ts) y [comparación de ventas](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/assistant/salesCompare.ts) realizan lecturas acotadas al perfil y calculan las variaciones localmente. Al preguntar por el IVA tras una consulta de ventas se preservan los filtros del informe. La comparación de libros sigue el trimestre seleccionado.
 
 ## Propuesta de documento por pestaña
 
-[editProposal](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/assistant/editProposal.ts) interpreta una modificación del último mensaje. Si hace falta identificar un valor en lenguaje libre, comprueba el fragmento propuesto por Apple antes de aplicar el cambio. [draftTurns](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/assistant/draftTurns.ts) verifica las unidades, los importes y las líneas. El formulario vuelve a comprobar la propuesta. El NIF seleccionado pertenece al perfil activo y no se añade a la sesión del modelo. Solo se conserva un paso de deshacer.
+[editProposal](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/assistant/editProposal.ts) interpreta una modificación del último mensaje. Si hace falta identificar un valor en lenguaje libre, comprueba el fragmento propuesto por Apple antes de aplicar el cambio. [draftTurns](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/assistant/draftTurns.ts) verifica las unidades, los importes y las líneas. El formulario vuelve a comprobar la propuesta. El NIF seleccionado pertenece al perfil activo y no se añade a la sesión del modelo. Solo se conserva un paso de deshacer.
 
-## Memoria del chat desde 3.4.1
+## Memoria del chat desde 3.4.2
 
-La propuesta vive en el [estado de trabajo de la pestaña](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/assistant/workContext.ts), separado del último resultado de lectura. El asistente local recibe los turnos recientes, los campos que faltan y el estado de búsqueda. El [adaptador de clientes](https://github.com/javiulacia/facturamas/blob/v3.4.1/frontend/src/assistant/customerTool.ts) valida el término y aplica la identidad localmente. Una ficha ambigua o un error de lectura mantienen los campos previos.
+La propuesta vive en el [estado de trabajo de la pestaña](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/assistant/workContext.ts), separado del último resultado de lectura. El asistente local recibe los turnos recientes, los campos que faltan y el estado de búsqueda. El [adaptador de clientes](https://github.com/javiulacia/facturamas/blob/v3.4.2/frontend/src/assistant/customerTool.ts) valida el término y aplica la identidad localmente. Una ficha ambigua o un error de lectura mantienen los campos previos.
