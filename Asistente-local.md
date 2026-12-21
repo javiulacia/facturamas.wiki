@@ -185,4 +185,10 @@ Abre **Conceptos** y escribe, por ejemplo, «formación en idiomas». Acota las 
 
 Con una ficha verificada y el concepto vacío en un borrador de una sola línea, pulsa **Usar solo concepto** sobre una factura de ese cliente. Se conserva el precio del borrador. El modelo recibe únicamente el texto que escribes para buscar. Las líneas históricas se comparan en la aplicación.
 
-[Arquitectura y límites de la versión 3.8.0](https://github.com/javiulacia/facturamas/blob/v3.8.0/ARQUITECTURA_IA.md)
+### Análisis financiero desde el asistente (3.9.0)
+
+Pulsa **Análisis** o pregunta «¿Cuál es mi rentabilidad operativa en 2025?», «¿Cuánto cobraré en los próximos 30 días?» o «Explícame el último asiento». También puedes revisar concentración de clientes, gastos por proveedor, anomalías y posibles duplicados, riesgo de impago y comparativa anual. Al consultar otro año o plazo se releen los datos del perfil. Las cifras se calculan localmente.
+
+La previsión supone cobro al vencimiento a 7, 30 o 90 días. En el panel puedes introducir el saldo inicial y los pagos previstos para simular la tesorería. El riesgo se basa en la antigüedad de las deudas. Las alertas de gastos requieren revisión. El margen operativo es una aproximación del diario en euros. Comprueba los periodos parciales y los documentos sin contabilizar. Los informes son de lectura y no generan asientos.
+
+[Arquitectura y límites de la versión 3.9.0](https://github.com/javiulacia/facturamas/blob/v3.9.0/ARQUITECTURA_IA.md)
