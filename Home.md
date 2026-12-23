@@ -1,6 +1,6 @@
 ## Facturamas para macOS
 
-**[Versión 3.9.4](https://github.com/javiulacia/facturamas/releases/tag/v3.9.4)** · Apple Silicon · macOS 14 o posterior
+**[Versión 4.0.0](https://github.com/javiulacia/facturamas/releases/tag/v4.0.0)** · Apple Silicon · macOS 14 o posterior
 
 Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar los gastos de un autónomo o una sociedad. Cada emisor tiene su propio perfil. Los documentos se guardan en la cuenta del usuario del Mac.
 
@@ -8,9 +8,9 @@ Facturamas permite emitir facturas y presupuestos, organizar clientes y llevar l
 
 Las nuevas [publicaciones de GitHub](https://github.com/javiulacia/facturamas/releases) ofrecen el código fuente. La guía de instalación explica cómo convertirlo en `Facturamas.app` y actualizar una instalación existente.
 
-## Novedades de la 3.9.4
+## Novedades de la 4.0.0
 
-En **Configuración → Perfil y facturación** encontrarás el IBAN en **Pago** y el logotipo en **Identidad**. Puedes [elegir un archivo o usar una URL](https://github.com/javiulacia/facturamas/wiki/Perfiles-y-configuracion#logotipo-del-perfil). Al guardar, la imagen queda disponible en el Mac para ese emisor, incluso sin conexión.
+En [Configuración → Hacienda](https://github.com/javiulacia/facturamas/wiki/Hacienda) puedes personalizar el calendario de cada autónomo o sociedad, consultar los plazos de presentación y domiciliación y revisar por qué se propone cada modelo. El calendario funciona sin certificado. Si vinculas una identidad del Llavero, puedes comprobarla en el Mac y verificar personalmente el acceso a la AEAT en el navegador.
 
 ## ¿Qué quieres hacer?
 
@@ -23,7 +23,8 @@ En **Configuración → Perfil y facturación** encontrarás el IBAN en **Pago**
 | Organizar las pestañas, revisar el trimestre y entender la previsión anual | [Espacio de trabajo y atajos](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo) |
 | Crear una factura, registrar un cobro o descargar los PDF de un cliente en ZIP | [Facturas](https://github.com/javiulacia/facturamas/wiki/Facturas) |
 | Convertir una oferta en factura o emitir periódicamente | [Presupuestos y programaciones](https://github.com/javiulacia/facturamas/wiki/Presupuestos-y-programaciones) |
-| Guardar clientes, contactos, gastos y movimientos o consultar el calendario fiscal | [Agenda y finanzas](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas) |
+| Revisar obligaciones, vincular un certificado y comprobar el acceso a la AEAT | [Hacienda y calendario fiscal](https://github.com/javiulacia/facturamas/wiki/Hacienda) |
+| Guardar clientes, contactos, gastos y movimientos | [Agenda y finanzas](https://github.com/javiulacia/facturamas/wiki/Agenda-y-finanzas) |
 
 ## Proteger y trasladar los datos
 

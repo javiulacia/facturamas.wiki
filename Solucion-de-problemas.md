@@ -41,6 +41,16 @@ El segundo comando solo consulta los puertos. Si la aplicación está abierta y 
 
 **El resumen no coincide con los cobros.** Comprueba el año y la divisa. El [resumen anual](https://github.com/javiulacia/facturamas/wiki/Espacio-de-trabajo) incluye documentos emitidos y previsiones. Los cobros se revisan aparte.
 
+## Hacienda
+
+| Síntoma | Qué comprobar |
+| --- | --- |
+| Falta el 4T de 2026 entre los plazos de 2027 | En [Calendario fiscal](https://github.com/javiulacia/facturamas/wiki/Hacienda#leer-el-calendario), elige el ejercicio **2026**, el período **4T** y todos los estados. Revisa la periodicidad si falta un modelo. |
+| Un modelo aparece **Por confirmar** | Abre **Por qué**, revisa la pregunta pendiente y contrasta el período con tus obligaciones censales. |
+| El certificado ya no aparece al cambiar de Mac o al renovarlo | En **Configuración → Hacienda**, vuelve a elegir expresamente la identidad con clave privada del perfil activo. |
+| Falla la importación | Comprueba que sea un único certificado con clave privada en un .p12 o .pfx protegido por contraseña, de hasta 8 MiB. Introduce la contraseña de exportación en el diálogo nativo. Si la identidad ya está en el Llavero, selecciónala allí. |
+| Hay conexión pero la autenticación está pendiente | Es el resultado esperado de la comprobación pública. [Abre la sede](https://github.com/javiulacia/facturamas/wiki/Hacienda#comprobar-el-acceso-y-contrastar-el-censo) y confirma la identidad y el contribuyente en el navegador. |
+
 ## Copias e iCloud Drive
 
 - **No disponible**. Comprueba que iCloud Drive sea accesible en Finder. Pulsa el indicador para volver a comprobarlo y selecciona una carpeta dentro de iCloud Drive. Mientras tanto puedes descargar un JSON manual.

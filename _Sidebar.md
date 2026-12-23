@@ -1,6 +1,6 @@
 [**Facturamas · Inicio**](https://github.com/javiulacia/facturamas/wiki/Home)
 
-[Novedades de la 3.9.4](https://github.com/javiulacia/facturamas/releases/tag/v3.9.4)
+[Novedades de la 4.0.0](https://github.com/javiulacia/facturamas/releases/tag/v4.0.0)
 
 **Empezar**
 
@@ -12,6 +12,7 @@
 **Trabajo diario**
 
 - [Contabilidad, libros y cierres](https://github.com/javiulacia/facturamas/wiki/Contabilidad)
+- [Hacienda y calendario fiscal](https://github.com/javiulacia/facturamas/wiki/Hacienda)
 
 - [Asistente local](https://github.com/javiulacia/facturamas/wiki/Asistente-local)
 

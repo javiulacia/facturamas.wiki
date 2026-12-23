@@ -29,6 +29,7 @@ En Finder, pulsa **⇧⌘G**, escribe `~/Library/Application Support/Facturamas/
 | `mongo-data/` | Base de datos local de los perfiles. |
 | `pdfs/` y `logos/` | Documentos generados e imágenes locales. |
 | `backup-schedules.json` | Preferencias de copias automáticas de este Mac. |
+| `hacienda-identities/` | Referencia local del certificado elegido por perfil en este equipo. |
 | `Documentos/Gastos/Perfil-<id>/` | Carpeta local inicial para los justificantes que adjuntas al guardar gastos. |
 | `expense-documents-<id>.json` | Preferencias de destino del perfil en este Mac y autorización de carpeta si procede. |
 | `security.bin` | Ajustes y estado del bloqueo cifrados mediante el Llavero del Mac. Para el PIN o la contraseña se guarda un verificador derivado con scrypt. Se excluye de las copias JSON. |
@@ -44,6 +45,12 @@ El bloqueo controla el acceso desde la aplicación. La autenticación de la sesi
 Las copias de justificantes en disco local o iCloud Drive se pueden abrir desde Finder aunque Facturamas esté bloqueada. Elige una ubicación privada y comprueba con quién la compartes.
 
 Puedes facturar sin conexión con la aplicación empaquetada. Algunas funciones utilizan la red, entre ellas la consulta de versiones disponibles, la descarga de un logotipo remoto y la sincronización de iCloud Drive cuando la configuras.
+
+## Certificado de Hacienda
+
+En [Hacienda](https://github.com/javiulacia/facturamas/wiki/Hacienda), la selección de identidad, la elección de archivos y la contraseña de importación se gestionan en diálogos nativos. **Desvincular** retira la referencia y conserva la identidad en el Llavero. El archivo, la contraseña y la clave privada quedan fuera del asistente, la API y las copias de Facturamas.
+
+**Probar conexión con la AEAT** comprueba el certificado local y realiza una petición pública HTTPS sin adjuntarlo. La identificación en la sede se realiza en el navegador. Los resultados son temporales. Las respuestas y anotaciones del calendario se conservan en el almacenamiento local de la aplicación por perfil y ejercicio.
 
 ## Límites del asistente local
 

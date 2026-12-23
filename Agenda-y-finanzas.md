@@ -58,7 +58,7 @@ Cambiar de carpeta afecta a los adjuntos nuevos y a los reintentos. Los document
 
 ## Calendario fiscal
 
-La vista **Calendario fiscal** muestra una guía orientativa de 2026 según el tipo de perfil. Revisa el año y consulta **Fuentes oficiales** antes de usar las fechas. La aplicación no presenta declaraciones.
+En **Calendario fiscal**, filtra por ejercicio, período, modelo o estado. Abre **Por qué** para revisar cada sugerencia, consultar la fuente oficial y registrar tu comprobación. Para personalizar la vista, abre [Configuración → Hacienda](https://github.com/javiulacia/facturamas/wiki/Hacienda) en el perfil activo. Puedes hacerlo sin activar la contabilidad ni vincular un certificado.
 
 ### Revisar conciliación
 

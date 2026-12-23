@@ -47,6 +47,12 @@ Pulsa **⌘,** y elige la segunda pestaña, **Configuración contable**. Los acc
 
 Si existen asientos, inmovilizado o cierres, quedan bloqueados el inicio, el régimen, el primer mes del ejercicio y el plan contable. Consulta la [guía de contabilidad](https://github.com/javiulacia/facturamas/wiki/Contabilidad) antes de activar los libros.
 
+## Hacienda
+
+En [Configuración → Hacienda](https://github.com/javiulacia/facturamas/wiki/Hacienda), elige el ejercicio y revisa el territorio, el alta fiscal y las preguntas de tu actividad. Puedes aceptar o corregir las sugerencias contables. Pulsa **Guardar respuestas → Ver calendario**. Si cambias de emisor se muestran sus propias obligaciones.
+
+La vinculación de un certificado es opcional. Se guarda por perfil y por Mac. La identificación ante la AEAT requiere comprobación manual en el navegador.
+
 ## Cambiar de perfil
 
 Guarda los borradores antes de cambiar de perfil. El cambio cierra las pestañas actuales. En el menú inferior izquierdo, localiza el emisor por su nombre y su identificador fiscal. La marca de selección indica el perfil activo.

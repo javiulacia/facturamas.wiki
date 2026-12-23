@@ -1,4 +1,4 @@
-Para probar la API de Facturamas 3.9.4 utiliza un [entorno de desarrollo aislado](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) con datos ficticios. El servidor de desarrollo escucha por defecto en `http://127.0.0.1:3000`.
+Para probar la API de Facturamas 4.0.0 utiliza un [entorno de desarrollo aislado](https://github.com/javiulacia/facturamas/wiki/Desarrollo-y-pruebas) con datos ficticios. El servidor de desarrollo escucha por defecto en `http://127.0.0.1:3000`.
 
 ## Comprobar la conexión
 
@@ -8,6 +8,10 @@ curl -fsS http://127.0.0.1:3000/api/profiles
 ```
 
 El primer comando devuelve `{"status":"OK"}`. En una base nueva, el segundo devuelve `[]`. El escritorio utiliza un servidor independiente en el puerto `3001` y gestiona su propia credencial. Para verificar la conexión usa `GET /health`. **Consultar el listado de facturas puede emitir facturas programadas pendientes**.
+
+## Hacienda
+
+En el escritorio, [Hacienda](https://github.com/javiulacia/facturamas/wiki/Hacienda) consulta `GET /api/accounting` para obtener sugerencias del perfil. Electron valida la sesión y el perfil mediante `GET /api/profiles/:id` y la cabecera de respuesta `X-Facturamas-Instance`. El cuestionario y las comprobaciones manuales quedan en la aplicación. La API de Go no recibe el archivo del certificado, su contraseña ni su clave privada.
 
 ## Perfil activo
 
@@ -64,7 +68,7 @@ Los listados financieros devuelven un objeto con `rows` y `attached`. El segundo
 
 Al crear o actualizar un gasto se admite `attachment` con `filename` y `data` en Base64, hasta 6 MiB de datos binarios. Omitirlo al editar conserva el original. La lista de gastos devuelve `attached`, `attachmentTypes` y `pendingCopies` sin los binarios. El escritorio comprueba el identificador de instancia, el perfil, el tipo, la longitud y el SHA-256 antes de confirmar la copia. Si se sustituyó el adjunto, una confirmación obsoleta devuelve 409.
 
-En perfiles sin contabilidad, para cambiar solo el estado de una factura, `PUT /invoices/:id` admite `{"status":"paid"}` o `{"status":"issued"}`. La [descarga ZIP](https://github.com/javiulacia/facturamas/blob/v3.9.4/backend/internal/handlers/invoice_zip.go) recibe `ids`, `clientName` y `taxId`. Se comprueba que los identificadores sean distintos y correspondan al mismo perfil y cliente antes de entregar el archivo.
+En perfiles sin contabilidad, para cambiar solo el estado de una factura, `PUT /invoices/:id` admite `{"status":"paid"}` o `{"status":"issued"}`. La [descarga ZIP](https://github.com/javiulacia/facturamas/blob/v4.0.0/backend/internal/handlers/invoice_zip.go) recibe `ids`, `clientName` y `taxId`. Se comprueba que los identificadores sean distintos y correspondan al mismo perfil y cliente antes de entregar el archivo.
 
 ## Logotipo del perfil
 
@@ -77,13 +81,13 @@ Lee `GET /api/settings` y envía la configuración completa a `PUT /api/settings
 | Mantener la imagen al cambiar otros campos | Referencia local que devolvió la API para ese perfil | Omitir. |
 | Retirar la imagen | Cadena vacía | Omitir. |
 
-El [servicio](https://github.com/javiulacia/facturamas/blob/v3.9.4/backend/internal/services/logo_asset.go) acepta imágenes PNG, JPEG y GIF de hasta 5 MiB, 16 megapíxeles y 8192 píxeles por lado. El servidor descarga la URL al guardar. El perfil y la respuesta solo guardan la referencia local en `logoUrl`. Para recuperar los bytes, solicita esa ruta con `GET`. Una [copia individual](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye la imagen local disponible en `assets`, con `kind` igual a `logo` y el identificador de perfil en `reference`.
+El [servicio](https://github.com/javiulacia/facturamas/blob/v4.0.0/backend/internal/services/logo_asset.go) acepta imágenes PNG, JPEG y GIF de hasta 5 MiB, 16 megapíxeles y 8192 píxeles por lado. El servidor descarga la URL al guardar. El perfil y la respuesta solo guardan la referencia local en `logoUrl`. Para recuperar los bytes, solicita esa ruta con `GET`. Una [copia individual](https://github.com/javiulacia/facturamas/wiki/Copias-y-restauracion) incluye la imagen local disponible en `assets`, con `kind` igual a `logo` y el identificador de perfil en `reference`.
 
 ## Edición de fichas y próxima emisión
 
 Los formularios de **Clientes**, **Contactos** y **Programaciones** consultan `GET /clients/:id`, `GET /contacts/:id` y `GET /invoice-schedules/:id`, respectivamente. Envía el identificador de perfil en cada petición. Si la ficha no se puede leer, comprueba el identificador y el perfil seleccionado antes de volver a intentarlo.
 
-Usa `POST /invoice-schedules/generate-due` para procesar las pendientes del perfil. Las consultas GET son de lectura. Para cargar una sola programación, la ruta con `/:id` lee únicamente esa ficha. Al actualizarla por `PUT`, envía la ficha completa y omite `nextRunDate` si el usuario no ha cambiado la fecha. El [servicio de programaciones](https://github.com/javiulacia/facturamas/blob/v3.9.4/backend/internal/services/invoice_schedule.go) conserva así la fecha actual del servidor, que puede haber avanzado desde que se abrió el formulario.
+Usa `POST /invoice-schedules/generate-due` para procesar las pendientes del perfil. Las consultas GET son de lectura. Para cargar una sola programación, la ruta con `/:id` lee únicamente esa ficha. Al actualizarla por `PUT`, envía la ficha completa y omite `nextRunDate` si el usuario no ha cambiado la fecha. El [servicio de programaciones](https://github.com/javiulacia/facturamas/blob/v4.0.0/backend/internal/services/invoice_schedule.go) conserva así la fecha actual del servidor, que puede haber avanzado desde que se abrió el formulario.
 
 ## Copias y operaciones de sustitución
 
@@ -102,7 +106,7 @@ Usa `POST /invoice-schedules/generate-due` para procesar las pendientes del perf
 | `404` | El documento o el adjunto no existe en el perfil consultado. |
 | `413` | El límite ordinario es de 4 MiB. `PUT /settings` admite hasta 11 MiB en total y 4 MiB de configuración sin el logotipo. El alta o edición de gastos admite hasta 12 MiB y una importación hasta 512 MiB, incluidos los adjuntos codificados. |
 
-Consulta el [registro de rutas](https://github.com/javiulacia/facturamas/blob/v3.9.4/backend/cmd/main.go), las [rutas financieras](https://github.com/javiulacia/facturamas/blob/v3.9.4/backend/internal/handlers/finance.go) y los [límites de petición](https://github.com/javiulacia/facturamas/blob/v3.9.4/backend/internal/middleware/session.go) para confirmar los contratos de esta versión.
+Consulta el [registro de rutas](https://github.com/javiulacia/facturamas/blob/v4.0.0/backend/cmd/main.go), las [rutas financieras](https://github.com/javiulacia/facturamas/blob/v4.0.0/backend/internal/handlers/finance.go) y los [límites de petición](https://github.com/javiulacia/facturamas/blob/v4.0.0/backend/internal/middleware/session.go) para confirmar los contratos de esta versión.
 
 ## Informes de facturas
 

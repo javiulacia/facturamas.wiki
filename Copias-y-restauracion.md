@@ -2,6 +2,8 @@ Para trasladar tu trabajo a otro Mac, descarga un JSON por cada perfil. Cada cop
 
 El JSON v5 incluye los originales de los justificantes guardados en la base de datos. Para recuperar imágenes de gastos usa la versión 3.9.2 o posterior. Las rutas y autorizaciones de Finder son propias de cada Mac. Restaurar el JSON permite descargar los adjuntos desde **Gastos** y conserva las carpetas existentes sin copiar en bloque los ficheros restaurados.
 
+En [Hacienda](https://github.com/javiulacia/facturamas/wiki/Hacienda), las respuestas del cuestionario, las anotaciones manuales y la referencia al certificado se guardan en este Mac y quedan fuera de las copias JSON, incluidas las programadas. Revisa esos ajustes después de restaurar un perfil.
+
 ## Descargar una copia manual
 
 1. Comprueba el perfil activo y guarda los cambios pendientes.

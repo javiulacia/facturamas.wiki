@@ -30,6 +30,7 @@ Mantén marcada **Pausar las facturas programadas al restaurar**. Comprueba el n
 - [ ] Se conservan clientes, contactos, presupuestos, gastos y movimientos. Comprueba una muestra de los adjuntos disponibles.
 - [ ] Has revisado las [próximas emisiones](https://github.com/javiulacia/facturamas/wiki/Presupuestos-y-programaciones) antes de volver a activar cada programación.
 - [ ] Has configurado las copias automáticas en el Mac de destino y has probado **Hacer copia ahora** en cada perfil.
+- [ ] Has revisado [Hacienda](https://github.com/javiulacia/facturamas/wiki/Hacienda) por perfil y ejercicio. Las respuestas y anotaciones del calendario fiscal quedan fuera del JSON. Si usas un certificado, vuelve a seleccionarlo en el nuevo Mac.
 
 ## 4. Elegir el equipo de trabajo
 
